@@ -324,25 +324,6 @@ small { font-size: .82em; }
   box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .6);
 }
 
-.notice-bar {
-  max-height: 60px;
-  overflow: hidden;
-  background: var(--navy-950);
-  color: var(--gold-300);
-  font-size: 12.5px;
-  transition: max-height .35s var(--ease), opacity .3s;
-}
-.site-top.is-transparent .notice-bar { background: rgba(6, 20, 38, .7); }
-.site-top.is-scrolled .notice-bar { max-height: 0; opacity: 0; }
-.notice-inner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 7px 0;
-  text-align: center;
-}
-.notice-inner strong { color: var(--gold); font-weight: 600; }
 
 .page-main { padding-top: var(--top-h); }
 

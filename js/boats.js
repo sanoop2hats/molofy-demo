@@ -225,7 +225,6 @@
       window.location.href = `boats.html?${new URLSearchParams(date ? { date, guests } : { guests })}`;
     });
 
-    if (Molofy.initContactForm) Molofy.initContactForm();
   };
 
   /* =========================================================

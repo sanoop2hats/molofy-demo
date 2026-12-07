@@ -46,11 +46,6 @@
       country: { label: 'your country', rules: ['required'] },
       requests: { label: 'special requests', rules: ['maxlen:500'] },
       newsletter: { label: 'newsletter', rules: [] }
-    },
-    contact: {
-      contactName: { label: 'your name', short: 'name', rules: ['required', 'name'] },
-      contactEmail: { label: 'your email address', rules: ['required', 'email'] },
-      contactMessage: { label: 'a message', rules: ['required', 'minlen:10', 'maxlen:1000'] }
     }
   };
 
@@ -169,27 +164,4 @@
     }
   }
   Molofy.FormValidator = FormValidator;
-
-  /* Home page contact form (simulated sending) */
-  Molofy.initContactForm = function () {
-    const form = $('#contactForm');
-    if (!form) return;
-    const success = $('#contactSuccess');
-    new FormValidator(form, {
-      schema: Molofy.schemas.contact,
-      onSubmit(data) {
-        const btn = $('button[type="submit"]', form);
-        btn.disabled = true;
-        btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Sending…';
-        setTimeout(() => {
-          form.reset();
-          Array.from(form.querySelectorAll('.field')).forEach((f) => f.classList.remove('is-valid'));
-          btn.disabled = false;
-          btn.innerHTML = `Send message ${icon('arrow-right')}`;
-          success.innerHTML = `${icon('check-circle')}<span>Thank you, ${Molofy.escape(data.contactName.split(' ')[0])}! We have received your message and will reply within 24 hours.</span>`;
-          success.hidden = false;
-        }, 700);
-      }
-    });
-  };
 })();

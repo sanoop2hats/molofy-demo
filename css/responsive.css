@@ -151,9 +151,6 @@
   .section { padding: 76px 0; }
   .section-head { margin-bottom: 36px; }
 
-  .notice-bar { font-size: 11.5px; }
-  .notice-inner { padding: 6px 0; }
-  .notice-inner .icon { display: none; }
   .header-inner { height: 64px; }
   .brand-name { font-size: 1.35rem; }
 
@@ -175,7 +172,6 @@
   .gallery-item::after { opacity: 1; }
   .why-grid { grid-template-columns: 1fr; }
   .how-steps { grid-template-columns: 1fr; margin-top: 44px; padding-top: 36px; }
-  .contact__form { padding: 26px 22px; }
 
   .dg-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 230px 120px; }
   .dg-main { grid-column: 1 / -1; grid-row: auto; }
