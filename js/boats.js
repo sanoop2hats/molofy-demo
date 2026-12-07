@@ -33,9 +33,10 @@
   ];
 
   const POLICY = [
-    'Weather cancellation by the provider: full refund.',
-    'Bad weather on your date: we suggest a free rebooking.',
-    'Customer cancellation or no-show: the online deposit is forfeited.'
+    'Free cancellation: Cancel at least 24 hours before departure to receive a full refund of your online deposit.',
+    'Late cancellation or no-show: The online deposit is non-refundable.',
+    'Weather-related cancellation: If the experience is cancelled by the operator due to bad weather, MOLOFY will assist with the applicable refund or rebooking.',
+    'Cancellation or booking changes: Please contact MOLOFY for assistance'
   ];
 
   Molofy.boats = [
@@ -76,8 +77,8 @@
         Languages: 'German, English, Italian'
       },
       amenities: [],
-      slots: [{ id: 'full-day', label: 'Full day', time: '09:30 – 16:30', duration: '7 hours', factor: 1 }],
-      extras: []
+      time: '09:30 – 16:30',
+      duration: '7 hours'
     },
     {
       id: 'mlf-boat-0003',
@@ -113,14 +114,8 @@
         ['sailboat', 'Learn to sail'], ['utensils', 'Light lunch'], ['fish', 'Snorkel gear'], ['umbrella', 'Shaded cockpit'],
         ['droplet', 'Freshwater shower'], ['life-buoy', 'Safety equipment']
       ],
-      slots: [
-        { id: 'half-day', label: 'Half day', time: '9:00 – 13:00', duration: '4 hours', factor: 0.6 },
-        { id: 'full-day', label: 'Full day', time: '9:00 – 17:30', duration: '8.5 hours', factor: 1 }
-      ],
-      extras: [
-        { id: 'aperitivo', label: 'Aperitivo on deck', note: 'Prosecco and Sardinian snacks', price: 18, per: 'person' },
-        { id: 'photo', label: 'Photo package', note: 'Digital photos of your day', price: 45, per: 'booking' }
-      ]
+      time: '9:00 – 17:30',
+      duration: '8.5 hours'
     },
     {
       id: 'mlf-boat-0005',
@@ -156,16 +151,8 @@
         ['utensils', 'Lunch prepared on board'], ['wine', 'Drinks included'], ['sun', 'Flybridge sun deck'], ['waves', 'Paddle boards'],
         ['fish', 'Snorkel gear'], ['droplet', 'Shower and WC'], ['music', 'Sound system'], ['life-buoy', 'Life jackets for all ages']
       ],
-      slots: [
-        { id: 'morning', label: 'Morning', time: '9:30 – 13:30', duration: '4 hours', factor: 0.6 },
-        { id: 'afternoon', label: 'Afternoon', time: '14:30 – 18:30', duration: '4 hours', factor: 0.6 },
-        { id: 'full-day', label: 'Full day', time: '9:30 – 17:30', duration: '8 hours', factor: 1 }
-      ],
-      extras: [
-        { id: 'champagne', label: 'Champagne & fruit platter', note: 'For celebrations on board', price: 90, per: 'booking' },
-        { id: 'transfer', label: 'Hotel transfer', note: 'Return transfer within 25 km of the marina', price: 60, per: 'booking' },
-        { id: 'photo', label: 'Photo package', note: 'Digital photos of your day', price: 45, per: 'booking' }
-      ]
+      time: '9:30 – 17:30',
+      duration: '8 hours'
     }
   ].map((boat) => Object.assign({ guidelines: COMMON_GUIDELINES, policy: POLICY }, boat));
 
@@ -173,13 +160,11 @@
   Molofy.typeLabel = (key) => (Molofy.boatTypes.find((t) => t.key === key) || {}).label || key;
   Molofy.locationLabel = (key) => (Molofy.locations.find((l) => l.key === key) || {}).label || key;
   Molofy.boatUrl = (boat) => `boat-details.html?id=${encodeURIComponent(boat.id)}`;
-  Molofy.slotSummary = (boat) => (boat.slots.length === 1 ? boat.slots[0].time : boat.slots.map((s) => s.label).join(' · '));
 
   /* ---------- Boat card (opts.book links straight to the booking page) ---------- */
   Molofy.renderBoatCard = function (boat, opts = {}) {
     const url = opts.book ? `booking.html?boat=${encodeURIComponent(boat.id)}` : Molofy.boatUrl(boat);
     const cta = opts.book ? 'Book now' : 'View details';
-    const fromPrice = Math.round(boat.priceAdult * Math.min(...boat.slots.map((s) => s.factor)));
     const avail = opts.date ? Molofy.getAvailability(boat, opts.date) : null;
     let availNote = '';
     if (avail) {
@@ -202,11 +187,11 @@
           <ul class="boat-card__meta">
             <li>${icon('users')}Up to ${boat.capacity} guests</li>
             <li>${icon('ship')}${escape(boat.vessel)}</li>
-            <li>${icon('clock')}${escape(Molofy.slotSummary(boat))}</li>
+            <li>${icon('clock')}${escape(boat.time)}</li>
           </ul>
           ${availNote}
           <div class="boat-card__foot">
-            <p class="price"><span class="price__from">From</span><strong>${fmt.money(fromPrice)}</strong><span class="price__unit">/ person</span></p>
+            <p class="price"><span class="price__from">From</span><strong>${fmt.money(boat.priceAdult)}</strong><span class="price__unit">/ person</span></p>
             <a class="btn btn-outline btn-sm" href="${url}" aria-label="${cta}: ${escape(boat.name)}">${cta} ${icon('arrow-right')}</a>
           </div>
         </div>
@@ -310,8 +295,6 @@
     const draft = Molofy.booking.get();
     let selectedDate = draft.boatId === boat.id ? draft.date : null;
     const bookUrl = `booking.html?boat=${encodeURIComponent(boat.id)}`;
-    const fromPrice = Math.round(boat.priceAdult * Math.min(...boat.slots.map((s) => s.factor)));
-    const hasVariants = boat.slots.length > 1;
 
     const galleryHtml = boat.gallery.map((file, i) => `
       <a class="dg-item${i === 0 ? ' dg-main' : ''}" href="${IMG + file}" data-lightbox="boat" data-caption="${escape(boat.name)}">
@@ -323,18 +306,6 @@
 
     const amenitiesHtml = boat.amenities.map(([ic, label]) => `
       <li>${icon(ic)}<span>${escape(label)}</span></li>`).join('');
-
-    const slotsHtml = boat.slots.map((s) => `
-      <tr>
-        <th scope="row">${escape(s.label)}</th>
-        <td>${escape(s.time)}</td>
-        <td>${escape(s.duration)}</td>
-        <td><strong>${fmt.money(boat.priceAdult * s.factor)}</strong> <span class="muted">adult</span></td>
-        <td>${fmt.money(boat.priceChild * s.factor)} <span class="muted">child</span></td>
-      </tr>`).join('');
-
-    const extrasHtml = boat.extras.map((x) => `
-      <li><span>${escape(x.label)} <small>${escape(x.note)}</small></span><strong>+${fmt.money(x.price)}${x.per === 'person' ? ' / person' : ''}</strong></li>`).join('');
 
     root.innerHTML = `
       <section class="container detail-gallery" aria-label="Photo gallery">
@@ -352,8 +323,8 @@
           </header>
 
           <ul class="detail-facts reveal">
-            <li>${icon('tag')}<span>Price</span><strong>${fmt.money(fromPrice)}${hasVariants ? '+' : ''} <small>/ person</small></strong></li>
-            <li>${icon('clock')}<span>Time</span><strong>${escape(Molofy.slotSummary(boat))}</strong></li>
+            <li>${icon('tag')}<span>Price</span><strong>${fmt.money(boat.priceAdult)} <small>/ person</small></strong></li>
+            <li>${icon('clock')}<span>Time</span><strong>${escape(boat.time)} <small>${escape(boat.duration)}</small></strong></li>
             <li>${icon('users')}<span>Max. guests</span><strong>${boat.capacity} people</strong></li>
             <li>${icon('globe')}<span>Languages</span><strong>${boat.languages.join(' · ')}</strong></li>
           </ul>
@@ -405,16 +376,20 @@
           </section>` : ''}
 
           <section class="detail-section reveal">
-            <h2>Pricing &amp; booking options</h2>
+            <h2>Time, duration &amp; pricing</h2>
             <div class="table-wrap">
               <table class="options-table">
-                <thead><tr><th scope="col">Option</th><th scope="col">Time</th><th scope="col">Duration</th><th scope="col">Adults (9–99)</th><th scope="col">Children (2–8)</th></tr></thead>
-                <tbody>${slotsHtml}</tbody>
+                <thead><tr><th scope="col">Time</th><th scope="col">Duration</th><th scope="col">Adults (9–99)</th><th scope="col">Children (2–8)</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">${escape(boat.time)}</th>
+                    <td>${escape(boat.duration)}</td>
+                    <td><strong>${fmt.money(boat.priceAdult)}</strong> <span class="muted">adult</span></td>
+                    <td>${fmt.money(boat.priceChild)} <span class="muted">child</span></td>
+                  </tr>
+                </tbody>
               </table>
             </div>
-            ${boat.extras.length ? `
-            <h3 class="sub-title">Optional extras</h3>
-            <ul class="extras-list">${extrasHtml}</ul>` : ''}
             <p class="note">${icon('info')}Pay a 10% deposit online to secure your booking, then pay the remaining balance directly to the operator before boarding. Prices are seasonal and may change by month — the final price is shown when you book, with no additional charges.</p>
           </section>
 
@@ -422,7 +397,7 @@
             <h2>Important information &amp; guidelines</h2>
             <ul class="guidelines">${boat.guidelines.map((g) => `<li>${icon('check-circle')}<span>${escape(g)}</span></li>`).join('')}</ul>
             <div class="policy">
-              <h3>${icon('cloud-sun')}Weather &amp; cancellation</h3>
+              <h3>${icon('cloud-sun')}Weather &amp; Cancellation</h3>
               <ul>${boat.policy.map((p) => `<li>${escape(p)}</li>`).join('')}</ul>
             </div>
           </section>
@@ -430,9 +405,9 @@
 
         <aside class="detail-aside">
           <div class="book-card card" id="bookCard">
-            <p class="book-card__price"><strong>${fmt.money(fromPrice)}</strong><span>${hasVariants ? 'from ' : ''}per person</span></p>
+            <p class="book-card__price"><strong>${fmt.money(boat.priceAdult)}</strong><span>per person</span></p>
             <dl class="book-card__facts">
-              <div><dt>Time</dt><dd>${escape(boat.slots[0].time)}${hasVariants ? ` <small>+${boat.slots.length - 1} more</small>` : ''}</dd></div>
+              <div><dt>Time</dt><dd>${escape(boat.time)} <small>${escape(boat.duration)}</small></dd></div>
               <div><dt>Start</dt><dd>${escape(Molofy.locationLabel(boat.location))}</dd></div>
               <div><dt>Max. guests</dt><dd>${boat.capacity} people</dd></div>
               <div><dt>Languages</dt><dd>${boat.languages.join(' · ')}</dd></div>
@@ -448,7 +423,7 @@
               <li>${icon('badge-check')}Verified provider</li>
               <li>${icon('wallet')}10% deposit · rest on board</li>
               <li>${icon('globe')}Crew speaks ${boat.languages.join(', ')}</li>
-              <li>${icon('cloud-sun')}Bad weather: free rebooking</li>
+              <li>${icon('cloud-sun')}If the experience is cancelled by the operator due to bad weather, MOLOFY will assist with the applicable refund or rebooking.</li>
             </ul>
           </div>
         </aside>
@@ -498,7 +473,7 @@
     /* Mobile sticky booking bar */
     const bar = Molofy.$('#mobileBookBar');
     bar.innerHTML = `
-      <p><strong>${fmt.money(fromPrice)}</strong> <span>/ person</span></p>
+      <p><strong>${fmt.money(boat.priceAdult)}</strong> <span>/ person</span></p>
       <a class="btn btn-gold" href="${bookUrl}">Book this boat</a>`;
     Molofy.$('a', bar).addEventListener('click', goBook);
     if ('IntersectionObserver' in window) {

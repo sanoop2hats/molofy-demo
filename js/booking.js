@@ -39,7 +39,7 @@
   };
 
   /* ---------- Booking draft (persisted) ---------- */
-  const EMPTY = { boatId: null, date: null, slotId: null, adults: 2, children: 0, extras: [] };
+  const EMPTY = { boatId: null, date: null, adults: 2, children: 0 };
 
   Molofy.booking = {
     get() {
@@ -64,10 +64,8 @@
         this.save({
           boatId: boat.id,
           date: searchDateOk ? search.date : null,
-          slotId: boat.slots[0].id,
           adults,
-          children,
-          extras: []
+          children
         });
       }
       if (date) this.save({ date });
@@ -75,8 +73,7 @@
     isComplete(draft, boat) {
       if (!boat || !draft.date) return false;
       const a = Molofy.getAvailability(boat, draft.date);
-      return a.free >= draft.adults + draft.children && draft.adults >= 1 &&
-        boat.slots.some((s) => s.id === draft.slotId);
+      return a.free >= draft.adults + draft.children && draft.adults >= 1;
     }
   };
 
@@ -88,9 +85,7 @@
 
   /* ---------- Pricing ---------- */
   Molofy.calcPrice = function (boat, draft) {
-    const slot = boat.slots.find((s) => s.id === draft.slotId) || boat.slots[0];
-    const adultPrice = Math.round(boat.priceAdult * slot.factor);
-    const childPrice = Math.round(boat.priceChild * slot.factor);
+    const { priceAdult: adultPrice, priceChild: childPrice } = boat;
     const guests = draft.adults + draft.children;
     const lines = [];
 
@@ -100,19 +95,10 @@
     if (draft.children) {
       lines.push({ label: fmt.plural(draft.children, 'Child', 'Children'), detail: `${draft.children} × ${fmt.money(childPrice)}`, amount: draft.children * childPrice });
     }
-    boat.extras.filter((x) => (draft.extras || []).includes(x.id)).forEach((x) => {
-      const perPerson = x.per === 'person';
-      lines.push({
-        label: x.label,
-        detail: perPerson ? `${guests} × ${fmt.money(x.price)}` : 'per booking',
-        amount: perPerson ? x.price * guests : x.price,
-        extra: true
-      });
-    });
 
     const total = lines.reduce((sum, l) => sum + l.amount, 0);
     const deposit = Math.round(total * DEPOSIT_RATE);
-    return { slot, adultPrice, childPrice, guests, lines, total, deposit, onBoard: total - deposit };
+    return { adultPrice, childPrice, guests, lines, total, deposit, onBoard: total - deposit };
   };
 
   /* ---------- Availability calendar ---------- */
@@ -252,7 +238,7 @@
 
   function priceRows(price) {
     return price.lines.map((l) => `
-      <div class="sum-row${l.extra ? ' is-extra' : ''}"><dt>${escape(l.label)} <small>${escape(l.detail)}</small></dt><dd>${fmt.money(l.amount)}</dd></div>`).join('');
+      <div class="sum-row"><dt>${escape(l.label)} <small>${escape(l.detail)}</small></dt><dd>${fmt.money(l.amount)}</dd></div>`).join('');
   }
 
   function totalsHtml(price) {
@@ -268,7 +254,6 @@
   /* Summary card used on the booking and visitor pages */
   Molofy.renderSummaryCard = function (boat, draft, opts = {}) {
     const price = Molofy.calcPrice(boat, draft);
-    const slot = price.slot;
     return `
       <div class="summary-card card">
         <div class="summary-card__media">
@@ -280,7 +265,7 @@
           <dl class="sum-list">
             <div class="sum-row"><dt>Date</dt><dd>${draft.date ? fmt.date(draft.date) : '<span class="muted">Select a date</span>'}</dd></div>
             <div class="sum-row"><dt>Guests</dt><dd>${Molofy.guestText(draft)}</dd></div>
-            <div class="sum-row"><dt>Time</dt><dd>${escape(slot.time)}${boat.slots.length > 1 ? ` <small>${escape(slot.label)}</small>` : ''}</dd></div>
+            <div class="sum-row"><dt>Time</dt><dd>${escape(boat.time)}</dd></div>
             <div class="sum-row"><dt>Departure</dt><dd>${escape(Molofy.locationLabel(boat.location))}</dd></div>
           </dl>
           <dl class="sum-lines">${priceRows(price)}</dl>
@@ -330,36 +315,10 @@
     setBackLink(Molofy.boatUrl(boat), 'Back to boat details');
 
     /* Sanitise stored values (e.g. a date that has passed since last visit) */
-    const fixes = {};
-    if (!boat.slots.some((s) => s.id === draft.slotId)) fixes.slotId = boat.slots[0].id;
-    fixes.extras = (draft.extras || []).filter((id) => boat.extras.some((x) => x.id === id));
     if (draft.date && Molofy.getAvailability(boat, draft.date).free === 0) {
-      fixes.date = null;
+      draft = Molofy.booking.save({ date: null });
       Molofy.toast('Your previously selected date is no longer available. Please pick a new one.', 'info');
     }
-    draft = Molofy.booking.save(fixes);
-
-    const slotCards = boat.slots.map((s) => `
-      <label class="option-card">
-        <input type="radio" name="slot" value="${s.id}" ${s.id === draft.slotId ? 'checked' : ''}>
-        <span class="option-card__body">
-          <strong>${escape(s.label)}</strong>
-          <span>${icon('clock')}${escape(s.time)}</span>
-          <small>${escape(s.duration)} · ${fmt.money(boat.priceAdult * s.factor)} per adult</small>
-        </span>
-        <span class="option-card__check">${icon('check')}</span>
-      </label>`).join('');
-
-    const extraCards = boat.extras.map((x) => `
-      <label class="option-card option-card--extra">
-        <input type="checkbox" name="extras" value="${x.id}" ${draft.extras.includes(x.id) ? 'checked' : ''}>
-        <span class="option-card__body">
-          <strong>${escape(x.label)}</strong>
-          <small>${escape(x.note)}</small>
-        </span>
-        <span class="option-card__price">+${fmt.money(x.price)}<small>${x.per === 'person' ? '/ person' : '/ booking'}</small></span>
-        <span class="option-card__check">${icon('check')}</span>
-      </label>`).join('');
 
     const guestRow = (key, label, singular, ages) => `
       <div class="guest-row">
@@ -383,10 +342,9 @@
             <h2 class="step-title" id="stepDateTitle">Choose your date</h2>
             <div id="bookingCalendar"></div>
             <p class="step-error" id="dateError" role="alert" hidden></p>
-            <div class="slot-block">
+            <div class="time-block">
               <h3 class="block-title">Time &amp; duration</h3>
-              <div class="option-grid" role="radiogroup" aria-label="Time and duration">${slotCards}</div>
-              ${boat.slots.length === 1 ? `<p class="hint">${icon('info')}This experience runs at a fixed time.</p>` : ''}
+              <p class="time-info">${icon('clock')}<strong>${escape(boat.time)}</strong><span>${escape(boat.duration)}</span></p>
             </div>
           </section>
 
@@ -398,13 +356,6 @@
             <p class="hint" id="guestNote"></p>
             <p class="step-error" id="guestError" role="alert" hidden></p>
           </section>
-
-          ${boat.extras.length ? `
-          <section class="card step-card" aria-labelledby="stepExtrasTitle">
-            <span class="step-label">Optional</span>
-            <h2 class="step-title" id="stepExtrasTitle">Make it extra special</h2>
-            <div class="option-grid option-grid--extras">${extraCards}</div>
-          </section>` : ''}
 
           <div class="flow-actions">
             <a class="btn btn-ghost" href="${Molofy.boatUrl(boat)}">${icon('arrow-left')} Boat details</a>
@@ -460,14 +411,6 @@
         showError(dateError, '');
         update();
       }
-    });
-
-    app.addEventListener('change', (e) => {
-      if (e.target.name === 'slot') draft = Molofy.booking.save({ slotId: e.target.value });
-      if (e.target.name === 'extras') {
-        draft = Molofy.booking.save({ extras: $$('input[name="extras"]:checked', app).map((i) => i.value) });
-      }
-      update();
     });
 
     app.addEventListener('click', (e) => {
@@ -583,14 +526,11 @@
   }
 
   function bookingRows(boat, draft, price) {
-    const extras = price.lines.filter((l) => l.extra).map((l) => escape(l.label));
     return [
       detailRow('Date', `<strong>${fmt.date(draft.date)}</strong>`),
-      detailRow('Time', `${escape(price.slot.time)} <span class="muted">(${escape(price.slot.duration)})</span>`),
-      boat.slots.length > 1 ? detailRow('Option', escape(price.slot.label)) : '',
+      detailRow('Time', `${escape(boat.time)} <span class="muted">(${escape(boat.duration)})</span>`),
       detailRow('Guests', `${Molofy.guestText(draft)} <span class="muted">· ${price.guests} in total</span>`),
-      detailRow('Departure', escape(boat.specs.Departure)),
-      detailRow('Extras', extras.length ? extras.join(', ') : '<span class="muted">None</span>')
+      detailRow('Departure', escape(boat.specs.Departure))
     ].join('');
   }
 
@@ -668,7 +608,7 @@
             </section>
 
             <section class="card review-card">
-              <header class="review-head"><h3>${icon('cloud-sun')}Weather &amp; cancellation</h3></header>
+              <header class="review-head"><h3>${icon('cloud-sun')}Weather &amp; Cancellation</h3></header>
               <ul class="policy-list">${boat.policy.map((p) => `<li>${icon('check')}${escape(p)}</li>`).join('')}</ul>
             </section>
           </div>
@@ -680,7 +620,7 @@
                 <dl class="sum-list">
                   <div class="sum-row"><dt>Date</dt><dd>${fmt.date(draft.date)}</dd></div>
                   <div class="sum-row"><dt>Guests</dt><dd>${Molofy.guestText(draft)}</dd></div>
-                  <div class="sum-row"><dt>Time</dt><dd>${escape(price.slot.time)}</dd></div>
+                  <div class="sum-row"><dt>Time</dt><dd>${escape(boat.time)}</dd></div>
                 </dl>
                 <dl class="sum-lines">${priceRows(price)}</dl>
                 ${totalsHtml(price)}
@@ -732,7 +672,7 @@
       const p = record.price;
       const b = record.booking;
       const leadGuest = `${v.firstName} ${v.lastName}`;
-      const boardingTime = p.slot.time.split('–')[0].trim();
+      const boardingTime = cBoat.time.split('–')[0].trim();
       const qr = Molofy.qr([
         'MOLOFY BOARDING PASS',
         `Ref: ${record.reference}`,

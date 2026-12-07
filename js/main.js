@@ -309,7 +309,10 @@
       title: 'Terms & Conditions',
       body: `<p>The booking flow is simulated: no contract is concluded, no payment is taken and no seat is reserved with a provider.</p>
         <p>In the live service, bookings for fixed-date leisure activities are not subject to the 14-day right of withdrawal (§ 312g(2) No. 9 BGB). A 10% deposit is paid online; the remaining amount is paid on board in cash or by card.</p>
-        <p>Weather cancellation by the provider: full refund. Cancellation or no-show by the customer: the deposit is forfeited.</p>`
+        <p>Free cancellation: Cancel at least 24 hours before departure to receive a full refund of your online deposit.</p>
+        <p>Late cancellation or no-show: The online deposit is non-refundable.</p>
+        <p>Weather-related cancellation: If the experience is cancelled by the operator due to bad weather, MOLOFY will assist with the applicable refund or rebooking.</p>
+        <p>Cancellation or booking changes: Please contact MOLOFY for assistance.</p>`
     },
     privacy: {
       title: 'Privacy Policy',

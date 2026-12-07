@@ -96,7 +96,6 @@
 }
 .detail-section:last-child { border-bottom: 0; }
 .detail-section h2 { font-size: 1.7rem; margin-bottom: 18px; }
-.sub-title { margin: 32px 0 14px; font-size: 1.15rem; }
 
 .readmore {
   position: relative;
@@ -245,21 +244,6 @@
 .options-table tbody tr:last-child > * { border-bottom: 0; }
 .options-table tbody th { color: var(--ink); font-weight: 600; }
 
-.extras-list { display: grid; gap: 10px; list-style: none; }
-.extras-list li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 14px 18px;
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius);
-  font-size: 14.5px;
-  color: var(--ink);
-}
-.extras-list small { display: block; color: var(--muted); }
-.extras-list strong { white-space: nowrap; color: var(--gold-600); }
-
 .note {
   display: flex;
   gap: 10px;
@@ -334,7 +318,7 @@
 
 .trust-list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   gap: 10px 14px;
   margin-top: 20px;
   list-style: none;

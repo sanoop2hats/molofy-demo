@@ -144,54 +144,16 @@
 }
 .hint strong { color: var(--ink); }
 .hint .icon { color: var(--gold-600); }
-
-/* ---------- Option cards (slots & extras) ---------- */
-.option-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 12px;
-}
-.option-grid--extras { grid-template-columns: 1fr; }
-.option-card {
-  position: relative;
+.time-info {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
-  padding: 16px 48px 16px 18px;
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--white);
-  cursor: pointer;
-  transition: border-color .2s, background-color .2s, box-shadow .2s;
+  gap: 4px 12px;
+  margin: 0;
+  color: var(--ink);
 }
-.option-card:hover { border-color: var(--line-strong); }
-.option-card input { position: absolute; opacity: 0; pointer-events: none; }
-.option-card__body { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
-.option-card__body strong { font-size: 15px; }
-.option-card__body span { display: flex; align-items: center; gap: 6px; color: var(--ink); font-size: 14px; }
-.option-card__body small { color: var(--muted); font-size: 12.5px; }
-.option-card__body .icon { color: var(--gold-600); }
-.option-card__price { text-align: right; font-weight: 600; color: var(--ink); white-space: nowrap; }
-.option-card__price small { display: block; font-weight: 400; color: var(--muted); }
-.option-card__check {
-  position: absolute;
-  top: 50%;
-  right: 16px;
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  margin-top: -11px;
-  border: 1.5px solid var(--line-strong);
-  border-radius: 50%;
-  color: transparent;
-  transition: background-color .2s, border-color .2s, color .2s;
-}
-.option-card--extra .option-card__check { border-radius: 6px; }
-.option-card__check .icon { width: 13px; height: 13px; stroke-width: 3; }
-.option-card:has(input:checked) { border-color: var(--navy); background: #f7f9fc; box-shadow: 0 6px 18px -12px rgba(12, 35, 64, .5); }
-.option-card input:checked ~ .option-card__check { background: var(--navy); border-color: var(--navy); color: var(--white); }
-.option-card input:focus-visible ~ .option-card__check { outline: 2px solid var(--gold); outline-offset: 2px; }
+.time-info .icon { color: var(--gold-600); }
+.time-info span { color: var(--muted); font-size: 14px; }
 
 /* ---------- Guest counters ---------- */
 .guest-row {
@@ -260,7 +222,6 @@
 .sum-row dd { margin: 0; text-align: right; color: var(--ink); font-weight: 600; }
 .sum-row dd small { display: block; font-weight: 400; color: var(--muted); }
 .sum-lines { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
-.sum-row.is-extra dt { color: var(--text); }
 .sum-totals { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
 .sum-row--total dt, .sum-row--total dd { color: var(--ink); font-weight: 600; font-size: 15px; }
 .sum-row--due dd { color: var(--gold-600); }
@@ -465,9 +426,25 @@
   .page-main { padding-top: 0; }
   .flow-hero { background: none; border: 0; margin: 0; padding: 0 0 12px; }
   .card { box-shadow: none !important; break-inside: avoid; }
-  .confirm-hero { padding: 24px; }
-  .confirm-icon circle, .confirm-icon path { animation: none; stroke-dashoffset: 0; }
-  .confirm-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .boarding-pass { background: #fff !important; color: var(--navy); }
+  .confirm-hero { padding: 16px 24px; margin-bottom: 12px; }
+  .confirm-icon { display: none; }
+  .confirm-text { margin-bottom: 14px; }
+  .confirm-grid { grid-template-columns: 1fr 1fr !important; gap: 12px; }
+  /* Keep the QR code beside the confirmation on the first page at any paper size */
+  .boarding-pass {
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    justify-items: stretch !important;
+    gap: 20px !important;
+    margin-bottom: 12px;
+    padding: 16px 20px !important;
+    border: 1px solid var(--line) !important;
+    border-left: 6px solid var(--gold) !important;
+    background: #fff !important;
+    text-align: left !important;
+  }
   .boarding-pass * { color: var(--navy) !important; }
+  .boarding-pass .muted { display: none; }
+  .boarding-pass h3 { font-size: 1.15rem; }
+  .qr-code { width: 150px; height: 150px; }
+  .pass-list { display: flex !important; margin-bottom: 0; }
 }
