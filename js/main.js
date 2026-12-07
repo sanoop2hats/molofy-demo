@@ -95,6 +95,27 @@
     { key: 'contact', label: 'Kontakt', hash: '#contact' }
   ];
 
+  /* Language dropdown: opens and closes only, the site is German */
+  function initLangSwitch() {
+    const menu = Molofy.$('.lang-menu');
+    if (!menu) return;
+    const toggle = Molofy.$('.lang-toggle', menu);
+    const list = Molofy.$('.lang-list', menu);
+    const setOpen = (open) => {
+      list.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    toggle.addEventListener('click', () => setOpen(list.hidden));
+    list.addEventListener('click', (e) => { if (e.target.closest('.lang-option')) setOpen(false); });
+    document.addEventListener('click', (e) => { if (!menu.contains(e.target)) setOpen(false); });
+    menu.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || list.hidden) return;
+      setOpen(false);
+      toggle.focus();
+    });
+  }
+
   function initNav() {
     const toggle = Molofy.$('.nav-toggle');
     const nav = Molofy.$('#mainNav');
@@ -320,6 +341,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     initNav();
+    initLangSwitch();
     initHeaderScroll();
     initLightbox();
     initDialogs();
