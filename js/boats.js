@@ -41,7 +41,6 @@
   Molofy.boats = [
     {
       id: 'mlf-boat-0008',
-      provider: 'MLF-BOAT-0008',
       name: 'Discover the Caribbean of Europe',
       headline: 'Your one-day excursion to the Caribbean of Europe starts here!',
       type: 'tour',
@@ -82,7 +81,6 @@
     },
     {
       id: 'mlf-boat-0003',
-      provider: 'MLF-BOAT-0003',
       name: 'Maddalena Sailing Day',
       headline: 'Sail between granite islands under white canvas',
       type: 'sailing',
@@ -126,7 +124,6 @@
     },
     {
       id: 'mlf-boat-0005',
-      provider: 'MLF-BOAT-0005',
       name: 'Private Motor Yacht',
       headline: 'Your own yacht and crew for the day',
       type: 'motor-yacht',
@@ -351,7 +348,7 @@
             <span class="badge-navy">${escape(Molofy.typeLabel(boat.type))}</span>
             <h1 class="detail-title">${escape(boat.headline)}</h1>
             <p class="detail-loc">${icon('map-pin')}${escape(boat.specs.Departure)}</p>
-            <p class="detail-meta">${boat.isNew ? '<span>New on MOLOFY</span> · ' : ''}Offered by <strong>${escape(boat.provider)}</strong></p>
+            ${boat.isNew ? '<p class="detail-meta"><span>New on MOLOFY</span></p>' : ''}
           </header>
 
           <ul class="detail-facts reveal">
@@ -474,7 +471,7 @@
     const updateSelected = () => {
       if (selectedDate) {
         const a = Molofy.getAvailability(boat, selectedDate);
-        selectedText.innerHTML = `${icon('calendar')}<span><strong>${fmt.date(selectedDate)}</strong> · ${a.free} ${a.free === 1 ? 'place' : 'places'} free</span>`;
+        selectedText.innerHTML = `${icon('calendar')}<span><strong>${fmt.date(selectedDate)}</strong> · ${a.free} ${a.free === 1 ? 'seat' : 'seats'}</span>`;
       } else {
         selectedText.innerHTML = `<span class="muted">Select a green date to pre-fill your booking.</span>`;
       }

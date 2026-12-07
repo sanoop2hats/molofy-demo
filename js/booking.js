@@ -188,8 +188,8 @@
         let status = '';
         if (a.status === 'past') status = 'not bookable';
         else if (a.status === 'closed') { text = 'No tour'; status = 'no tour on this day'; }
-        else if (a.status === 'full') { text = '0 free'; status = 'fully booked'; }
-        else { text = `${a.free} free`; status = `${a.free} ${a.free === 1 ? 'place' : 'places'} free`; }
+        else if (a.status === 'full') { text = '0 seats'; status = 'fully booked'; }
+        else { text = `${a.free} ${a.free === 1 ? 'seat' : 'seats'}`; status = text; }
 
         cells += `
           <button type="button" class="cal-day is-${a.status}${isSelected ? ' is-selected' : ''}" data-date="${iso}"
@@ -282,7 +282,6 @@
             <div class="sum-row"><dt>Guests</dt><dd>${Molofy.guestText(draft)}</dd></div>
             <div class="sum-row"><dt>Time</dt><dd>${escape(slot.time)}${boat.slots.length > 1 ? ` <small>${escape(slot.label)}</small>` : ''}</dd></div>
             <div class="sum-row"><dt>Departure</dt><dd>${escape(Molofy.locationLabel(boat.location))}</dd></div>
-            <div class="sum-row"><dt>Provider</dt><dd>${escape(boat.provider)}</dd></div>
           </dl>
           <dl class="sum-lines">${priceRows(price)}</dl>
           ${totalsHtml(price)}
@@ -409,7 +408,6 @@
 
           <div class="flow-actions">
             <a class="btn btn-ghost" href="${Molofy.boatUrl(boat)}">${icon('arrow-left')} Boat details</a>
-            <button type="button" class="btn btn-gold btn-lg" data-continue>Continue to visitor information ${icon('arrow-right')}</button>
           </div>
         </div>
         <aside class="flow-aside" id="summaryAside"></aside>
@@ -607,7 +605,6 @@
           <ul class="review-boat__meta">
             <li>${icon('map-pin')}${escape(boat.specs.Departure)}</li>
             <li>${icon('ship')}${escape(boat.vessel)} · up to ${boat.capacity} guests</li>
-            <li>${icon('badge-check')}Offered by ${escape(boat.provider)}</li>
           </ul>
         </div>
       </div>`;
