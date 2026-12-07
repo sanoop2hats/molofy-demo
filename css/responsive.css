@@ -151,6 +151,9 @@
   .section { padding: 76px 0; }
   .section-head { margin-bottom: 36px; }
 
+  .notice-bar { font-size: 11.5px; }
+  .notice-inner { padding: 6px 0; }
+  .notice-inner .icon { display: none; }
   .header-inner { height: 64px; }
   .brand-name { font-size: 1.35rem; }
 
