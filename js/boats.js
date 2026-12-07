@@ -73,6 +73,7 @@
         Duration: '7 hours',
         'Departure time': '09:30',
         'Return time': '16:30',
+        'Skipper included': 'Yes',
         Departure: 'Palau, Sardinia (general departure area)',
         Languages: 'German, English, Italian'
       },
@@ -103,10 +104,8 @@
       specs: {
         'Boat type': 'Sailing yacht (sloop)',
         Length: '14 m',
-        'Built / refit': '2016 / 2023',
         Cabins: '3 (shade and changing)',
-        'Average speed': '6 – 7 knots',
-        Crew: 'Licensed skipper',
+        'Skipper included': 'Yes',
         Departure: 'Cannigione marina',
         Languages: 'English, Italian'
       },
@@ -140,10 +139,9 @@
       specs: {
         'Boat type': 'Flybridge motor yacht',
         Length: '18 m',
-        'Built / refit': '2018 / 2025',
         Engines: '2 × 800 hp',
         'Cruising speed': '22 knots',
-        Crew: 'Captain, deckhand and host',
+        'Skipper included': 'Yes',
         Departure: 'Porto Cervo marina',
         Languages: 'English, Italian, French'
       },
