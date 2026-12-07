@@ -256,7 +256,7 @@ small { font-size: .82em; }
 .btn-light { background: rgba(255, 255, 255, .92); color: var(--navy); border-color: rgba(255, 255, 255, .6); backdrop-filter: blur(6px); }
 .btn-light:hover { background: var(--white); }
 
-.btn-sm { padding: 10px 18px; font-size: 12px; }
+.btn-sm { padding: 10px 14px; font-size: 12px; }
 .btn-lg { padding: 17px 30px; font-size: 14px; }
 .btn-block { width: 100%; }
 
@@ -378,57 +378,6 @@ small { font-size: .82em; }
   margin-left: auto;
 }
 
-.lang-menu { position: relative; }
-.lang-toggle {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 40px;
-  padding: 0 12px;
-  border: 1px solid rgba(255, 255, 255, .25);
-  border-radius: 10px;
-  background: transparent;
-  color: var(--white);
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: .06em;
-  transition: border-color .2s, background-color .2s;
-}
-.lang-toggle:hover, .lang-toggle[aria-expanded="true"] { border-color: var(--gold); background: rgba(255, 255, 255, .06); }
-.lang-toggle .icon { width: 16px; height: 16px; color: var(--gold); }
-.lang-toggle .lang-caret { width: 14px; height: 14px; color: rgba(255, 255, 255, .7); transition: transform .25s var(--ease); }
-.lang-toggle[aria-expanded="true"] .lang-caret { transform: rotate(180deg); }
-.lang-list {
-  position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
-  z-index: 5;
-  min-width: 180px;
-  padding: 6px;
-  list-style: none;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--white);
-  box-shadow: var(--shadow);
-}
-.lang-option {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  width: 100%;
-  padding: 10px 12px;
-  border: 0;
-  border-radius: 8px;
-  background: none;
-  color: var(--navy);
-  font-size: 14px;
-  text-align: left;
-}
-.lang-option:hover { background: var(--cream); }
-.lang-option[aria-current="true"] { font-weight: 600; }
-.lang-option small { font-size: 11px; font-weight: 600; letter-spacing: .08em; color: var(--muted); }
-.lang-option .icon { width: 16px; height: 16px; color: var(--gold-600); stroke-width: 2.6; }
 .nav-list {
   display: flex;
   align-items: center;

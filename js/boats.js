@@ -13,144 +13,144 @@
   const IMG = 'assets/images/';
 
   Molofy.locations = [
-    { key: 'palau', label: 'Port of Palau' },
+    { key: 'palau', label: 'Hafen von Palau' },
     { key: 'cannigione', label: 'Cannigione' },
     { key: 'porto-cervo', label: 'Porto Cervo' }
   ];
 
   Molofy.boatTypes = [
-    { key: 'tour', label: 'Boat tour' },
-    { key: 'sailing', label: 'Sailing yacht' },
-    { key: 'motor-yacht', label: 'Motor yacht' }
+    { key: 'tour', label: 'Bootstour' },
+    { key: 'sailing', label: 'Segelyacht' },
+    { key: 'motor-yacht', label: 'Motoryacht' }
   ];
 
   const COMMON_GUIDELINES = [
-    'Please arrive at the meeting point 20 minutes before departure. The boat cannot wait for late guests.',
-    'Bring a valid photo ID, swimwear, a towel, sun protection and a light jacket for the return trip.',
-    'Children are welcome; children’s life jackets are on board. Please tell us their ages in your special requests.',
-    'Routes may be adapted by the skipper on the day to the wind, sea conditions and national park regulations.',
-    'The La Maddalena archipelago is a national park: no littering, no collecting of sand, shells or stones.'
+    'Bitte finden Sie sich 20 Minuten vor der Abfahrt am Treffpunkt ein. Das Boot kann auf verspätete Gäste nicht warten.',
+    'Bringen Sie einen gültigen Lichtbildausweis, Badekleidung, ein Handtuch, Sonnenschutz und eine leichte Jacke für die Rückfahrt mit.',
+    'Kinder sind willkommen; Kinderschwimmwesten sind an Bord. Bitte teilen Sie uns ihr Alter in Ihren besonderen Wünschen mit.',
+    'Der Skipper kann die Route am Tag selbst an Wind, Seegang und die Vorschriften des Nationalparks anpassen.',
+    'Der Archipel von La Maddalena ist ein Nationalpark: Bitte keinen Müll hinterlassen und keinen Sand, keine Muscheln und keine Steine sammeln.'
   ];
 
   const POLICY = [
-    'Free cancellation: Cancel at least 24 hours before departure to receive a full refund of your online deposit.',
-    'Late cancellation or no-show: The online deposit is non-refundable.',
-    'Weather-related cancellation: If the experience is cancelled by the operator due to bad weather, MOLOFY will assist with the applicable refund or rebooking.',
-    'Cancellation or booking changes: Please contact MOLOFY for assistance'
+    'Kostenlose Stornierung: Stornieren Sie mindestens 24 Stunden vor der Abfahrt, um Ihre Online-Anzahlung vollständig erstattet zu bekommen.',
+    'Späte Stornierung oder Nichterscheinen: Die Online-Anzahlung wird nicht erstattet.',
+    'Wetterbedingte Stornierung: Wird das Erlebnis vom Anbieter wegen schlechten Wetters abgesagt, unterstützt MOLOFY Sie bei der Erstattung oder Umbuchung.',
+    'Stornierung oder Buchungsänderungen: Bitte wenden Sie sich für Unterstützung an MOLOFY.'
   ];
 
   Molofy.boats = [
     {
       id: 'mlf-boat-0008',
-      name: 'Discover the Caribbean of Europe',
-      headline: 'Your one-day excursion to the Caribbean of Europe starts here!',
+      name: 'Die Karibik Europas entdecken',
+      headline: 'Ihr Tagesausflug in die Karibik Europas beginnt hier!',
       type: 'tour',
-      vessel: 'Motor yacht',
+      vessel: 'Motoryacht',
       location: 'palau',
       isNew: true,
       capacity: 12,
       priceAdult: 150,
       priceChild: 130,
       languages: ['DE', 'EN', 'IT'],
-      included: ['Skipper', 'Fuel', 'Lunch and drinks', 'Snorkelling equipment'],
-      bring: ['Swimwear', 'Towel', 'Sunscreen', 'Light jacket'],
-      itinerary: ['Departure from Palau', 'Visit to the surrounding islands', 'Swimming and snorkelling stops', 'Lunch break', 'Return to Palau'],
+      included: ['Skipper', 'Treibstoff', 'Mittagessen und Getränke', 'Schnorchelausrüstung'],
+      bring: ['Badekleidung', 'Handtuch', 'Sonnencreme', 'Leichte Jacke'],
+      itinerary: ['Abfahrt in Palau', 'Besuch der umliegenden Inseln', 'Stopps zum Schwimmen und Schnorcheln', 'Mittagspause', 'Rückkehr nach Palau'],
       requirements: [
-        'Adults are 9–99 years; children aged 2–8 travel at the child rate and must be accompanied by an adult.',
-        'Life jackets for all ages are on board. Non-swimmers are welcome but should stay on deck during swimming stops.',
-        'Please tell us about allergies, reduced mobility or pregnancy in your special requests.'
+        'Erwachsene sind 9 bis 99 Jahre alt; Kinder von 2 bis 8 Jahren reisen zum Kinderpreis und müssen von einem Erwachsenen begleitet werden.',
+        'Schwimmwesten für alle Altersgruppen sind an Bord. Nichtschwimmer sind willkommen, sollten bei Badestopps aber an Deck bleiben.',
+        'Bitte teilen Sie uns Allergien, eingeschränkte Mobilität oder eine Schwangerschaft in Ihren besonderen Wünschen mit.'
       ],
       image: IMG + 'boat-day-excursion.jpg',
       gallery: ['boat-day-excursion.jpg', 'gallery-cove.jpg', 'gallery-aerial-coast.jpg', 'gallery-shallows.jpg', 'gallery-on-deck.jpg', 'hero.jpg', 'gallery-cliff.jpg', 'gallery-anchorage.jpg', 'gallery-islet.jpg', 'gallery-sunset.jpg'],
-      short: 'Discover the beautiful islands, crystal-clear waters and beaches of the La Maddalena archipelago.',
-      intro: 'Discover the beautiful islands, crystal-clear waters and beaches of the La Maddalena archipelago.',
+      short: 'Entdecken Sie die wunderschönen Inseln, das kristallklare Wasser und die Strände des Archipels von La Maddalena.',
+      intro: 'Entdecken Sie die wunderschönen Inseln, das kristallklare Wasser und die Strände des Archipels von La Maddalena.',
       description: [
-        'Our boat trip is more than a simple excursion — it is an unforgettable experience. Immerse yourself in a world full of beauty, fun and discoveries.',
-        'We depart from Palau at 09:30 and visit the surrounding islands, with stops for swimming and snorkelling and a lunch break on board. We return to Palau at 16:30.'
+        'Unsere Bootsfahrt ist mehr als ein einfacher Ausflug – sie ist ein unvergessliches Erlebnis. Tauchen Sie ein in eine Welt voller Schönheit, Spaß und Entdeckungen.',
+        'Wir legen um 09:30 Uhr in Palau ab und besuchen die umliegenden Inseln, mit Stopps zum Schwimmen und Schnorcheln sowie einer Mittagspause an Bord. Um 16:30 Uhr sind wir zurück in Palau.'
       ],
       specs: {
-        'Boat type': 'Motor yacht',
-        Duration: '7 hours',
-        'Departure time': '09:30',
-        'Return time': '16:30',
-        'Skipper included': 'Yes',
-        Departure: 'Palau, Sardinia (general departure area)',
-        Languages: 'German, English, Italian'
+        'Bootstyp': 'Motoryacht',
+        'Dauer': '7 Stunden',
+        'Abfahrtszeit': '09:30',
+        'Rückkehrzeit': '16:30',
+        'Skipper inklusive': 'Ja',
+        'Abfahrt': 'Palau, Sardinien (allgemeiner Abfahrtsbereich)',
+        'Sprachen': 'Deutsch, Englisch, Italienisch'
       },
       amenities: [],
       time: '09:30 – 16:30',
-      duration: '7 hours'
+      duration: '7 Stunden'
     },
     {
       id: 'mlf-boat-0003',
-      name: 'Maddalena Sailing Day',
-      headline: 'Sail between granite islands under white canvas',
+      name: 'Segeltag Maddalena',
+      headline: 'Segeln zwischen Granitinseln unter weißen Segeln',
       type: 'sailing',
-      vessel: 'Sailing yacht',
+      vessel: 'Segelyacht',
       location: 'cannigione',
       capacity: 8,
       priceAdult: 135,
       priceChild: 95,
       languages: ['EN', 'IT'],
-      included: ['Light lunch', 'Snorkel gear'],
+      included: ['Leichtes Mittagessen', 'Schnorchelausrüstung'],
       image: IMG + 'boat-sailing-yacht.jpg',
       gallery: ['boat-sailing-yacht.jpg', 'gallery-anchored.jpg', 'about-detail.jpg', 'gallery-sunset-sail.jpg', 'gallery-islet.jpg'],
-      short: 'A quiet, wind-powered day on a classic sailing yacht, with swim stops in the calmest coves.',
-      intro: 'Feel the boat lean into the breeze as your skipper sets course for the outer islands — no engine noise, just wind, water and the occasional splash.',
+      short: 'Ein ruhiger Tag unter Segeln auf einer klassischen Segelyacht, mit Badestopps in den ruhigsten Buchten.',
+      intro: 'Spüren Sie, wie sich das Boot in den Wind legt, wenn Ihr Skipper Kurs auf die äußeren Inseln nimmt – kein Motorenlärm, nur Wind, Wasser und gelegentliches Plätschern.',
       description: [
-        'Departing from Cannigione, we sail north-east towards Caprera and Santo Stefano. You are welcome to take the helm or help trim the sails, or simply stretch out on the foredeck and watch the islands drift past.',
-        'We drop anchor twice for swimming and snorkelling, and a light lunch with local bread, cheeses and fruit is served in the cockpit.'
+        'Ab Cannigione segeln wir nach Nordosten in Richtung Caprera und Santo Stefano. Gern dürfen Sie das Steuer übernehmen oder beim Trimmen der Segel helfen – oder sich einfach auf dem Vorschiff ausstrecken und die Inseln vorbeiziehen sehen.',
+        'Wir werfen zweimal zum Schwimmen und Schnorcheln den Anker, und im Cockpit wird ein leichtes Mittagessen mit lokalem Brot, Käse und Obst serviert.'
       ],
       specs: {
-        'Boat type': 'Sailing yacht (sloop)',
-        Length: '14 m',
-        Cabins: '3 (shade and changing)',
-        'Skipper included': 'Yes',
-        Departure: 'Cannigione marina',
-        Languages: 'English, Italian'
+        'Bootstyp': 'Segelyacht (Slup)',
+        'Länge': '14 m',
+        'Kabinen': '3 (Schatten und Umkleide)',
+        'Skipper inklusive': 'Ja',
+        'Abfahrt': 'Yachthafen Cannigione',
+        'Sprachen': 'Englisch, Italienisch'
       },
       amenities: [
-        ['sailboat', 'Learn to sail'], ['utensils', 'Light lunch'], ['fish', 'Snorkel gear'], ['umbrella', 'Shaded cockpit'],
-        ['droplet', 'Freshwater shower'], ['life-buoy', 'Safety equipment']
+        ['sailboat', 'Segeln lernen'], ['utensils', 'Leichtes Mittagessen'], ['fish', 'Schnorchelausrüstung'], ['umbrella', 'Schattiges Cockpit'],
+        ['droplet', 'Süßwasserdusche'], ['life-buoy', 'Sicherheitsausrüstung']
       ],
       time: '9:00 – 17:30',
-      duration: '8.5 hours'
+      duration: '8,5 Stunden'
     },
     {
       id: 'mlf-boat-0005',
-      name: 'Private Motor Yacht',
-      headline: 'Your own yacht and crew for the day',
+      name: 'Private Motoryacht',
+      headline: 'Ihre eigene Yacht samt Crew für einen Tag',
       type: 'motor-yacht',
-      vessel: 'Motor yacht',
+      vessel: 'Motoryacht',
       location: 'porto-cervo',
       capacity: 12,
       priceAdult: 240,
       priceChild: 160,
       languages: ['EN', 'IT', 'FR'],
-      included: ['Lunch', 'Drinks', 'Towels'],
+      included: ['Mittagessen', 'Getränke', 'Handtücher'],
       image: IMG + 'boat-motor-yacht.jpg',
       gallery: ['boat-motor-yacht.jpg', 'gallery-helm.jpg', 'gallery-deck-view.jpg', 'gallery-marina-yachts.jpg', 'gallery-mooring.jpg'],
-      short: 'Spacious decks, a dedicated crew and a route shaped around your group — the premium way to explore.',
-      intro: 'Celebrate, unwind or simply enjoy the luxury of space on a modern motor yacht with a professional crew looking after every detail.',
+      short: 'Großzügige Decks, eine eigene Crew und eine auf Ihre Gruppe zugeschnittene Route – die Premium-Art, die Gegend zu erkunden.',
+      intro: 'Feiern, entspannen oder einfach den Luxus von viel Platz genießen: auf einer modernen Motoryacht, auf der eine professionelle Crew sich um jedes Detail kümmert.',
       description: [
-        'From Porto Cervo on the Costa Smeralda, the yacht takes you wherever the day calls: the famous pink sand of Budelli (viewed from the water), the lagoons of Spargi or a quiet anchorage only the locals know.',
-        'Lunch is prepared on board and served on the aft deck, with chilled drinks throughout the day. Paddle boards and snorkelling gear are ready whenever you want to get into the water.'
+        'Ab Porto Cervo an der Costa Smeralda bringt die Yacht Sie, wohin der Tag Sie ruft: zum berühmten rosa Sand von Budelli (vom Wasser aus betrachtet), zu den Lagunen von Spargi oder zu einem ruhigen Ankerplatz, den nur Einheimische kennen.',
+        'Das Mittagessen wird an Bord zubereitet und auf dem Achterdeck serviert, dazu gibt es den ganzen Tag gekühlte Getränke. Paddleboards und Schnorchelausrüstung stehen bereit, sobald Sie ins Wasser möchten.'
       ],
       specs: {
-        'Boat type': 'Flybridge motor yacht',
-        Length: '18 m',
-        Engines: '2 × 800 hp',
-        'Cruising speed': '22 knots',
-        'Skipper included': 'Yes',
-        Departure: 'Porto Cervo marina',
-        Languages: 'English, Italian, French'
+        'Bootstyp': 'Flybridge-Motoryacht',
+        'Länge': '18 m',
+        'Motoren': '2 × 800 PS',
+        'Reisegeschwindigkeit': '22 Knoten',
+        'Skipper inklusive': 'Ja',
+        'Abfahrt': 'Yachthafen Porto Cervo',
+        'Sprachen': 'Englisch, Italienisch, Französisch'
       },
       amenities: [
-        ['utensils', 'Lunch prepared on board'], ['wine', 'Drinks included'], ['sun', 'Flybridge sun deck'], ['waves', 'Paddle boards'],
-        ['fish', 'Snorkel gear'], ['droplet', 'Shower and WC'], ['music', 'Sound system'], ['life-buoy', 'Life jackets for all ages']
+        ['utensils', 'Mittagessen an Bord zubereitet'], ['wine', 'Getränke inklusive'], ['sun', 'Flybridge-Sonnendeck'], ['waves', 'Paddleboards'],
+        ['fish', 'Schnorchelausrüstung'], ['droplet', 'Dusche und WC'], ['music', 'Soundsystem'], ['life-buoy', 'Schwimmwesten für alle Altersgruppen']
       ],
       time: '9:30 – 17:30',
-      duration: '8 hours'
+      duration: '8 Stunden'
     }
   ].map((boat) => Object.assign({ guidelines: COMMON_GUIDELINES, policy: POLICY }, boat));
 
@@ -162,13 +162,13 @@
   /* ---------- Boat card (opts.book links straight to the booking page) ---------- */
   Molofy.renderBoatCard = function (boat, opts = {}) {
     const url = opts.book ? `booking.html?boat=${encodeURIComponent(boat.id)}` : Molofy.boatUrl(boat);
-    const cta = opts.book ? 'Book now' : 'View details';
+    const cta = opts.book ? 'Jetzt buchen' : 'Details ansehen';
     const avail = opts.date ? Molofy.getAvailability(boat, opts.date) : null;
     let availNote = '';
     if (avail) {
       const cls = avail.free === 0 ? 'is-full' : avail.status === 'few' ? 'is-few' : 'is-ok';
-      const text = avail.free === 0 ? 'Not available' : `${avail.free} ${avail.free === 1 ? 'place' : 'places'} left`;
-      availNote = `<p class="boat-card__avail ${cls}">${icon('calendar')}${text} on ${fmt.dateShort(opts.date)}</p>`;
+      const text = avail.free === 0 ? 'Nicht verfügbar' : `${avail.free} ${avail.free === 1 ? 'Platz' : 'Plätze'} frei`;
+      availNote = `<p class="boat-card__avail ${cls}">${icon('calendar')}${text} am ${fmt.dateShort(opts.date)}</p>`;
     }
 
     return `
@@ -176,20 +176,20 @@
         <a class="boat-card__media" href="${url}" tabindex="-1" aria-hidden="true">
           <img src="${boat.image}" alt="" loading="lazy" width="800" height="560">
           <span class="chip chip--glass">${escape(Molofy.typeLabel(boat.type))}</span>
-          ${boat.isNew ? '<span class="chip chip--gold">New on MOLOFY</span>' : ''}
+          ${boat.isNew ? '<span class="chip chip--gold">Neu bei MOLOFY</span>' : ''}
         </a>
         <div class="boat-card__body">
           <p class="boat-card__loc">${icon('map-pin')}${escape(Molofy.locationLabel(boat.location))}</p>
           <h3 class="boat-card__title"><a href="${url}">${escape(boat.name)}</a></h3>
           <p class="boat-card__desc">${escape(boat.short)}</p>
           <ul class="boat-card__meta">
-            <li>${icon('users')}Up to ${boat.capacity} guests</li>
+            <li>${icon('users')}Bis zu ${boat.capacity} Gäste</li>
             <li>${icon('ship')}${escape(boat.vessel)}</li>
             <li>${icon('clock')}${escape(boat.time)}</li>
           </ul>
           ${availNote}
           <div class="boat-card__foot">
-            <p class="price"><span class="price__from">From</span><strong>${fmt.money(boat.priceAdult)}</strong><span class="price__unit">/ person</span></p>
+            <p class="price"><span class="price__from">Ab</span><strong>${fmt.money(boat.priceAdult)}</strong><span class="price__unit">/ Person</span></p>
             <a class="btn btn-outline btn-sm" href="${url}" aria-label="${cta}: ${escape(boat.name)}">${cta} ${icon('arrow-right')}</a>
           </div>
         </div>
@@ -214,12 +214,12 @@
       const guests = parseInt(form.guests.value, 10);
       const date = form.date.value;
       let message = '';
-      if (!guests || guests < 1 || guests > 12) message = 'Please enter between 1 and 12 guests.';
-      else if (date && (date < dateInput.min || date > dateInput.max)) message = 'Please choose a date from tomorrow up to 12 months ahead.';
+      if (!guests || guests < 1 || guests > 12) message = 'Bitte geben Sie zwischen 1 und 12 Gäste ein.';
+      else if (date && (date < dateInput.min || date > dateInput.max)) message = 'Bitte wählen Sie ein Datum ab morgen bis maximal 12 Monate im Voraus.';
       error.textContent = message;
       error.hidden = !message;
-      form.guests.toggleAttribute('aria-invalid', message.includes('guests'));
-      form.date.toggleAttribute('aria-invalid', message.includes('date'));
+      form.guests.toggleAttribute('aria-invalid', message.includes('Gäste'));
+      form.date.toggleAttribute('aria-invalid', message.includes('Datum'));
       if (message) return;
 
       window.location.href = `boats.html?${new URLSearchParams(date ? { date, guests } : { guests })}`;
@@ -254,11 +254,11 @@
 
     if (date || guests) {
       const parts = [];
-      if (guests) parts.push(fmt.plural(guests, 'guest', 'guests'));
+      if (guests) parts.push(fmt.plural(guests, 'Gast', 'Gäste'));
       if (date) parts.push(fmt.date(date));
       summary.innerHTML = `
-        <p>${icon('search')}<span><strong>${list.length} of ${Molofy.boats.length}</strong> experiences match: ${escape(parts.join(' · '))}</span></p>
-        <a class="link-btn" href="boats.html">Clear search</a>`;
+        <p>${icon('search')}<span><strong>${list.length} von ${Molofy.boats.length}</strong> Erlebnisse passen zu Ihrer Suche: ${escape(parts.join(' · '))}</span></p>
+        <a class="link-btn" href="boats.html">Suche zurücksetzen</a>`;
       summary.hidden = false;
     }
   };
@@ -272,14 +272,14 @@
     const crumb = Molofy.$('#crumbName');
 
     if (!boat) {
-      crumb.textContent = 'Not found';
+      crumb.textContent = 'Nicht gefunden';
       root.innerHTML = `
         <div class="container">
           <div class="state-card card">
             ${icon('compass', 'state-card__icon')}
-            <h1>We couldn’t find that boat</h1>
-            <p>The link may be outdated. Take a look at all our experiences instead.</p>
-            <a class="btn btn-gold" href="boats.html">See all boats ${icon('arrow-right')}</a>
+            <h1>Dieses Boot konnten wir nicht finden</h1>
+            <p>Der Link ist möglicherweise veraltet. Werfen Sie stattdessen einen Blick auf alle unsere Erlebnisse.</p>
+            <a class="btn btn-gold" href="boats.html">Alle Boote ansehen ${icon('arrow-right')}</a>
           </div>
         </div>`;
       Molofy.$('#relatedSection').hidden = true;
@@ -295,7 +295,7 @@
 
     const galleryHtml = boat.gallery.map((file, i) => `
       <a class="dg-item${i === 0 ? ' dg-main' : ''}" href="${IMG + file}" data-lightbox="boat" data-caption="${escape(boat.name)}">
-        <img src="${IMG + file}" alt="${escape(boat.name)} – photo ${i + 1}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
+        <img src="${IMG + file}" alt="${escape(boat.name)} – Foto ${i + 1}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
       </a>`).join('');
 
     const specsHtml = Object.entries(boat.specs).map(([k, v]) => `
@@ -305,9 +305,9 @@
       <li>${icon(ic)}<span>${escape(label)}</span></li>`).join('');
 
     root.innerHTML = `
-      <section class="container detail-gallery" aria-label="Photo gallery">
+      <section class="container detail-gallery" aria-label="Fotogalerie">
         <div class="dg-grid">${galleryHtml}</div>
-        <button type="button" class="btn btn-light btn-sm dg-all" data-open-gallery>${icon('grid')} View all ${boat.gallery.length} photos</button>
+        <button type="button" class="btn btn-light btn-sm dg-all" data-open-gallery>${icon('grid')} Alle ${boat.gallery.length} Fotos ansehen</button>
       </section>
 
       <div class="container detail-layout">
@@ -315,15 +315,15 @@
           <header class="detail-head reveal">
             <span class="badge-navy">${escape(Molofy.typeLabel(boat.type))}</span>
             <h1 class="detail-title">${escape(boat.headline)}</h1>
-            <p class="detail-loc">${icon('map-pin')}${escape(boat.specs.Departure)}</p>
-            ${boat.isNew ? '<p class="detail-meta"><span>New on MOLOFY</span></p>' : ''}
+            <p class="detail-loc">${icon('map-pin')}${escape(boat.specs['Abfahrt'])}</p>
+            ${boat.isNew ? '<p class="detail-meta"><span>Neu bei MOLOFY</span></p>' : ''}
           </header>
 
           <ul class="detail-facts reveal">
-            <li>${icon('tag')}<span>Price</span><strong>${fmt.money(boat.priceAdult)} <small>/ person</small></strong></li>
-            <li>${icon('clock')}<span>Time</span><strong>${escape(boat.time)} <small>${escape(boat.duration)}</small></strong></li>
-            <li>${icon('users')}<span>Max. guests</span><strong>${boat.capacity} people</strong></li>
-            <li>${icon('globe')}<span>Languages</span><strong>${boat.languages.join(' · ')}</strong></li>
+            <li>${icon('tag')}<span>Preis</span><strong>${fmt.money(boat.priceAdult)} <small>/ Person</small></strong></li>
+            <li>${icon('clock')}<span>Zeit</span><strong>${escape(boat.time)} <small>${escape(boat.duration)}</small></strong></li>
+            <li>${icon('users')}<span>Max. Gäste</span><strong>${boat.capacity} Personen</strong></li>
+            <li>${icon('globe')}<span>Sprachen</span><strong>${boat.languages.join(' · ')}</strong></li>
           </ul>
 
           <section class="detail-section reveal">
@@ -332,69 +332,69 @@
             <div class="readmore" id="readMore">
               ${boat.description.map((p) => `<p>${escape(p)}</p>`).join('')}
             </div>
-            <button type="button" class="link-btn readmore-toggle" aria-expanded="false" aria-controls="readMore">Read more ${icon('chevron-down')}</button>
+            <button type="button" class="link-btn readmore-toggle" aria-expanded="false" aria-controls="readMore">Mehr lesen ${icon('chevron-down')}</button>
           </section>
 
           ${boat.itinerary ? `
           <section class="detail-section reveal">
-            <h2>Itinerary / Stops</h2>
+            <h2>Ablauf / Stopps</h2>
             <ol class="itinerary">${boat.itinerary.map((stop) => `<li>${escape(stop)}</li>`).join('')}</ol>
           </section>` : ''}
 
           <section class="detail-section reveal">
             <div class="checklists">
               <div>
-                <h2>What’s included</h2>
+                <h2>Das ist inklusive</h2>
                 <ul class="checklist">${boat.included.map((i) => `<li>${icon('check')}${escape(i)}</li>`).join('')}</ul>
               </div>
               ${boat.bring ? `
               <div>
-                <h2>What to bring</h2>
+                <h2>Das sollten Sie mitbringen</h2>
                 <ul class="checklist checklist--muted">${boat.bring.map((i) => `<li>${icon('check')}${escape(i)}</li>`).join('')}</ul>
               </div>` : ''}
             </div>
           </section>
 
           <section class="detail-section reveal">
-            <h2>Key details</h2>
-            <dl class="specs">${specsHtml}<div class="spec"><dt>Maximum capacity</dt><dd>Up to ${boat.capacity} guests</dd></div></dl>
+            <h2>Eckdaten</h2>
+            <dl class="specs">${specsHtml}<div class="spec"><dt>Maximale Kapazität</dt><dd>Bis zu ${boat.capacity} Gäste</dd></div></dl>
           </section>
 
           ${boat.amenities.length ? `
           <section class="detail-section reveal">
-            <h2>Facilities &amp; amenities</h2>
+            <h2>Ausstattung &amp; Annehmlichkeiten</h2>
             <ul class="amenities">${amenitiesHtml}</ul>
           </section>` : ''}
 
           ${boat.requirements ? `
           <section class="detail-section reveal">
-            <h2>Participation requirements</h2>
+            <h2>Teilnahmevoraussetzungen</h2>
             <ul class="guidelines">${boat.requirements.map((r) => `<li>${icon('check-circle')}<span>${escape(r)}</span></li>`).join('')}</ul>
           </section>` : ''}
 
           <section class="detail-section reveal">
-            <h2>Time, duration &amp; pricing</h2>
+            <h2>Zeit, Dauer &amp; Preise</h2>
             <div class="table-wrap">
               <table class="options-table">
-                <thead><tr><th scope="col">Time</th><th scope="col">Duration</th><th scope="col">Adults (9–99)</th><th scope="col">Children (2–8)</th></tr></thead>
+                <thead><tr><th scope="col">Zeit</th><th scope="col">Dauer</th><th scope="col">Erwachsene (9–99)</th><th scope="col">Kinder (2–8)</th></tr></thead>
                 <tbody>
                   <tr>
                     <th scope="row">${escape(boat.time)}</th>
                     <td>${escape(boat.duration)}</td>
-                    <td><strong>${fmt.money(boat.priceAdult)}</strong> <span class="muted">adult</span></td>
-                    <td>${fmt.money(boat.priceChild)} <span class="muted">child</span></td>
+                    <td><strong>${fmt.money(boat.priceAdult)}</strong> <span class="muted">pro Erwachsenem</span></td>
+                    <td>${fmt.money(boat.priceChild)} <span class="muted">pro Kind</span></td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <p class="note">${icon('info')}Pay a 10% deposit online to secure your booking, then pay the remaining balance directly to the operator before boarding. Prices are seasonal and may change by month — the final price is shown when you book, with no additional charges.</p>
+            <p class="note">${icon('info')}Zahlen Sie online eine Anzahlung von 10 %, um Ihre Buchung zu sichern, und begleichen Sie den Restbetrag vor dem Einsteigen direkt beim Anbieter. Die Preise sind saisonabhängig und können sich von Monat zu Monat ändern – der Endpreis wird bei der Buchung angezeigt, ohne zusätzliche Kosten.</p>
           </section>
 
           <section class="detail-section reveal">
-            <h2>Important information &amp; guidelines</h2>
+            <h2>Wichtige Informationen &amp; Hinweise</h2>
             <ul class="guidelines">${boat.guidelines.map((g) => `<li>${icon('check-circle')}<span>${escape(g)}</span></li>`).join('')}</ul>
             <div class="policy">
-              <h3>${icon('cloud-sun')}Weather &amp; Cancellation</h3>
+              <h3>${icon('cloud-sun')}Wetter &amp; Stornierung</h3>
               <ul>${boat.policy.map((p) => `<li>${escape(p)}</li>`).join('')}</ul>
             </div>
           </section>
@@ -402,25 +402,25 @@
 
         <aside class="detail-aside">
           <div class="book-card card" id="bookCard">
-            <p class="book-card__price"><strong>${fmt.money(boat.priceAdult)}</strong><span>per person</span></p>
+            <p class="book-card__price"><strong>${fmt.money(boat.priceAdult)}</strong><span>pro Person</span></p>
             <dl class="book-card__facts">
-              <div><dt>Time</dt><dd>${escape(boat.time)} <small>${escape(boat.duration)}</small></dd></div>
-              <div><dt>Start</dt><dd>${escape(Molofy.locationLabel(boat.location))}</dd></div>
-              <div><dt>Max. guests</dt><dd>${boat.capacity} people</dd></div>
-              <div><dt>Languages</dt><dd>${boat.languages.join(' · ')}</dd></div>
+              <div><dt>Zeit</dt><dd>${escape(boat.time)} <small>${escape(boat.duration)}</small></dd></div>
+              <div><dt>Abfahrtshafen</dt><dd>${escape(Molofy.locationLabel(boat.location))}</dd></div>
+              <div><dt>Max. Gäste</dt><dd>${boat.capacity} Personen</dd></div>
+              <div><dt>Sprachen</dt><dd>${boat.languages.join(' · ')}</dd></div>
             </dl>
             <ul class="pill-list">${boat.included.map((i) => `<li>${icon('check')}${escape(i)}</li>`).join('')}</ul>
             <div class="book-card__cal">
-              <p class="book-card__label">Check availability</p>
+              <p class="book-card__label">Verfügbarkeit prüfen</p>
               <div id="miniCalendar"></div>
               <p class="book-card__selected" id="selectedDateText" aria-live="polite"></p>
             </div>
-            <a class="btn btn-gold btn-block btn-lg" id="bookBtn" href="${bookUrl}">Book this boat ${icon('arrow-right')}</a>
+            <a class="btn btn-gold btn-block btn-lg" id="bookBtn" href="${bookUrl}">Dieses Boot buchen ${icon('arrow-right')}</a>
             <ul class="trust-list">
-              <li>${icon('badge-check')}Verified provider</li>
-              <li>${icon('wallet')}10% deposit · rest on board</li>
-              <li>${icon('globe')}Crew speaks ${boat.languages.join(', ')}</li>
-              <li>${icon('cloud-sun')}If the experience is cancelled by the operator due to bad weather, MOLOFY will assist with the applicable refund or rebooking.</li>
+              <li>${icon('badge-check')}Geprüfter Anbieter</li>
+              <li>${icon('wallet')}10 % Anzahlung · Rest an Bord</li>
+              <li>${icon('globe')}Crew spricht ${boat.languages.join(', ')}</li>
+              <li>${icon('cloud-sun')}Wird das Erlebnis vom Anbieter wegen schlechten Wetters abgesagt, unterstützt MOLOFY Sie bei der Erstattung oder Umbuchung.</li>
             </ul>
           </div>
         </aside>
@@ -432,7 +432,7 @@
     toggle.addEventListener('click', () => {
       const open = readMore.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.innerHTML = `${open ? 'Read less' : 'Read more'} ${icon('chevron-down')}`;
+      toggle.innerHTML = `${open ? 'Weniger anzeigen' : 'Mehr lesen'} ${icon('chevron-down')}`;
     });
 
     Molofy.$('[data-open-gallery]').addEventListener('click', () => Molofy.openLightbox('boat', 0));
@@ -443,9 +443,9 @@
     const updateSelected = () => {
       if (selectedDate) {
         const a = Molofy.getAvailability(boat, selectedDate);
-        selectedText.innerHTML = `${icon('calendar')}<span><strong>${fmt.date(selectedDate)}</strong> · ${a.free} ${a.free === 1 ? 'seat' : 'seats'}</span>`;
+        selectedText.innerHTML = `${icon('calendar')}<span><strong>${fmt.date(selectedDate)}</strong> · ${a.free} ${a.free === 1 ? 'Platz' : 'Plätze'}</span>`;
       } else {
-        selectedText.innerHTML = `<span class="muted">Select a green date to pre-fill your booking.</span>`;
+        selectedText.innerHTML = `<span class="muted">Wählen Sie ein grünes Datum, um Ihre Buchung vorauszufüllen.</span>`;
       }
     };
 
@@ -470,8 +470,8 @@
     /* Mobile sticky booking bar */
     const bar = Molofy.$('#mobileBookBar');
     bar.innerHTML = `
-      <p><strong>${fmt.money(boat.priceAdult)}</strong> <span>/ person</span></p>
-      <a class="btn btn-gold" href="${bookUrl}">Book this boat</a>`;
+      <p><strong>${fmt.money(boat.priceAdult)}</strong> <span>/ Person</span></p>
+      <a class="btn btn-gold" href="${bookUrl}">Dieses Boot buchen</a>`;
     Molofy.$('a', bar).addEventListener('click', goBook);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => bar.classList.toggle('is-visible', !entry.isIntersecting))

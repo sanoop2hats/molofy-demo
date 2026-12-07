@@ -51,7 +51,7 @@
   };
 
   /* ---------- Dates & formatting ---------- */
-  const money = new Intl.NumberFormat('en-IE', {
+  const money = new Intl.NumberFormat('de-DE', {
     style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 0
   });
 
@@ -79,7 +79,7 @@
     date(iso, opts) {
       const d = Molofy.date.parse(iso);
       if (!d) return '';
-      return d.toLocaleDateString('en-GB', opts || { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
+      return d.toLocaleDateString('de-DE', opts || { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
     },
     dateShort(iso) {
       return Molofy.fmt.date(iso, { weekday: 'short', day: 'numeric', month: 'short' });
@@ -89,44 +89,11 @@
 
   /* ---------- Navigation (header and footer markup live in each HTML page) ---------- */
   const NAV = [
-    { key: 'home', label: 'Home', hash: '#top' },
-    { key: 'about', label: 'About Us', hash: '#about' },
-    { key: 'gallery', label: 'Gallery', hash: '#gallery' },
-    { key: 'contact', label: 'Contact', hash: '#contact' }
+    { key: 'home', label: 'Startseite', hash: '#top' },
+    { key: 'about', label: 'Über uns', hash: '#about' },
+    { key: 'gallery', label: 'Galerie', hash: '#gallery' },
+    { key: 'contact', label: 'Kontakt', hash: '#contact' }
   ];
-
-  /* Only English content exists yet; the other languages announce their translation */
-  const TRANSLATION_SOON = {
-    de: 'Die deutsche Version folgt in Kürze.',
-    it: 'La versione italiana arriverà presto.'
-  };
-
-  function initLangSwitch() {
-    const menu = Molofy.$('.lang-menu');
-    if (!menu) return;
-    const toggle = Molofy.$('.lang-toggle', menu);
-    const list = Molofy.$('.lang-list', menu);
-    const setOpen = (open) => {
-      list.hidden = !open;
-      toggle.setAttribute('aria-expanded', String(open));
-    };
-
-    toggle.addEventListener('click', () => setOpen(list.hidden));
-    list.addEventListener('click', (e) => {
-      const option = e.target.closest('[data-lang]');
-      if (!option) return;
-      const message = TRANSLATION_SOON[option.dataset.lang];
-      setOpen(false);
-      toggle.focus();
-      if (message) Molofy.toast(message);
-    });
-    document.addEventListener('click', (e) => { if (!menu.contains(e.target)) setOpen(false); });
-    menu.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape' || list.hidden) return;
-      setOpen(false);
-      toggle.focus();
-    });
-  }
 
   function initNav() {
     const toggle = Molofy.$('.nav-toggle');
@@ -137,7 +104,7 @@
     const setOpen = (open) => {
       document.body.classList.toggle('nav-open', open);
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
       backdrop.hidden = !open;
       if (open) Molofy.$('.nav-close', nav).focus();
     };
@@ -215,16 +182,16 @@
       box.className = 'lightbox';
       box.setAttribute('role', 'dialog');
       box.setAttribute('aria-modal', 'true');
-      box.setAttribute('aria-label', 'Image viewer');
+      box.setAttribute('aria-label', 'Bildansicht');
       box.hidden = true;
       box.innerHTML = `
-        <button class="lightbox-btn lightbox-close" type="button" aria-label="Close">${Molofy.icon('close')}</button>
-        <button class="lightbox-btn lightbox-prev" type="button" aria-label="Previous image">${Molofy.icon('chevron-left')}</button>
+        <button class="lightbox-btn lightbox-close" type="button" aria-label="Schließen">${Molofy.icon('close')}</button>
+        <button class="lightbox-btn lightbox-prev" type="button" aria-label="Vorheriges Bild">${Molofy.icon('chevron-left')}</button>
         <figure class="lightbox-figure">
           <img alt="">
           <figcaption><span class="lightbox-caption"></span><span class="lightbox-count"></span></figcaption>
         </figure>
-        <button class="lightbox-btn lightbox-next" type="button" aria-label="Next image">${Molofy.icon('chevron-right')}</button>`;
+        <button class="lightbox-btn lightbox-next" type="button" aria-label="Nächstes Bild">${Molofy.icon('chevron-right')}</button>`;
       document.body.appendChild(box);
       box.addEventListener('click', (e) => {
         if (e.target === box || e.target.closest('.lightbox-close')) close();
@@ -306,18 +273,18 @@
   /* ---------- Info dialogs (legal placeholders) ---------- */
   const DIALOGS = {
     terms: {
-      title: 'Terms & Conditions',
-      body: `<p>The booking flow is simulated: no contract is concluded, no payment is taken and no seat is reserved with a provider.</p>
-        <p>In the live service, bookings for fixed-date leisure activities are not subject to the 14-day right of withdrawal (§ 312g(2) No. 9 BGB). A 10% deposit is paid online; the remaining amount is paid on board in cash or by card.</p>
-        <p>Free cancellation: Cancel at least 24 hours before departure to receive a full refund of your online deposit.</p>
-        <p>Late cancellation or no-show: The online deposit is non-refundable.</p>
-        <p>Weather-related cancellation: If the experience is cancelled by the operator due to bad weather, MOLOFY will assist with the applicable refund or rebooking.</p>
-        <p>Cancellation or booking changes: Please contact MOLOFY for assistance.</p>`
+      title: 'Allgemeine Geschäftsbedingungen',
+      body: `<p>Der Buchungsablauf ist eine Simulation: Es wird kein Vertrag geschlossen, keine Zahlung eingezogen und kein Platz beim Anbieter reserviert.</p>
+        <p>Im Live-Betrieb unterliegen Buchungen für Freizeitangebote mit festem Termin nicht dem 14-tägigen Widerrufsrecht (§ 312g Abs. 2 Nr. 9 BGB). Eine Anzahlung von 10 % wird online bezahlt; der Restbetrag wird vor Ort bar oder mit Karte bezahlt.</p>
+        <p>Kostenlose Stornierung: Stornieren Sie mindestens 24 Stunden vor der Abfahrt, um Ihre Online-Anzahlung vollständig erstattet zu bekommen.</p>
+        <p>Späte Stornierung oder Nichterscheinen: Die Online-Anzahlung wird nicht erstattet.</p>
+        <p>Wetterbedingte Stornierung: Wird das Erlebnis wegen schlechten Wetters vom Anbieter abgesagt, unterstützt MOLOFY Sie bei der passenden Erstattung oder Umbuchung.</p>
+        <p>Stornierung oder Änderungen der Buchung: Bitte wenden Sie sich für Unterstützung an MOLOFY.</p>`
     },
     privacy: {
-      title: 'Privacy Policy',
-      body: `<p>The details you enter are stored only in your own browser (localStorage) so that you can move between booking steps without losing them. Nothing is sent to a server.</p>
-        <p>You can remove the stored data at any time by clearing your browser’s site data.</p>`
+      title: 'Datenschutzerklärung',
+      body: `<p>Die von Ihnen eingegebenen Daten werden nur in Ihrem eigenen Browser (localStorage) gespeichert, damit Sie zwischen den Buchungsschritten wechseln können, ohne sie zu verlieren. Es wird nichts an einen Server gesendet.</p>
+        <p>Sie können die gespeicherten Daten jederzeit löschen, indem Sie die Website-Daten Ihres Browsers entfernen.</p>`
     }
   };
 
@@ -339,10 +306,10 @@
       }
       dialog.innerHTML = `
         <div class="info-dialog__inner">
-          <button class="info-dialog__close" type="button" data-close aria-label="Close">${Molofy.icon('close')}</button>
+          <button class="info-dialog__close" type="button" data-close aria-label="Schließen">${Molofy.icon('close')}</button>
           <h2>${content.title}</h2>
           ${content.body}
-          <button class="btn btn-navy btn-sm" type="button" data-close>Close</button>
+          <button class="btn btn-navy btn-sm" type="button" data-close>Schließen</button>
         </div>`;
       if (typeof dialog.showModal === 'function') dialog.showModal();
       else dialog.setAttribute('open', '');
@@ -353,7 +320,6 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     initNav();
-    initLangSwitch();
     initHeaderScroll();
     initLightbox();
     initDialogs();

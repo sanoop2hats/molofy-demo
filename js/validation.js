@@ -24,28 +24,28 @@
   };
 
   const MESSAGES = {
-    required: (f, kind) => (kind === 'select' ? `Please select ${f.label}.` : `Please enter ${f.label}.`),
-    name: (f) => `Please enter a valid ${f.short || 'name'} (letters only, at least 2 characters).`,
-    email: () => 'Please enter a valid email address, e.g. max@example.com.',
-    phone: () => 'Please enter a valid phone number including country code, e.g. +49 170 1234567.',
-    street: () => 'Please include your street name and house number, e.g. Musterstraße 12.',
-    postalCity: () => 'Please enter your postal code and city, e.g. 80331 Munich.',
-    minlen: (f, kind, n) => `Please enter at least ${n} characters.`,
-    maxlen: (f, kind, n) => `Please keep this under ${n} characters.`
+    required: (f, kind) => (kind === 'select' ? `Bitte wählen Sie ${f.label}.` : `Bitte geben Sie ${f.label} ein.`),
+    name: (f) => `Bitte geben Sie einen gültigen ${f.short || 'Namen'} ein (nur Buchstaben, mindestens 2 Zeichen).`,
+    email: () => 'Bitte geben Sie eine gültige E-Mail-Adresse ein, z. B. max@example.com.',
+    phone: () => 'Bitte geben Sie eine gültige Telefonnummer mit Ländervorwahl ein, z. B. +49 170 1234567.',
+    street: () => 'Bitte geben Sie Ihren Straßennamen und Ihre Hausnummer an, z. B. Musterstraße 12.',
+    postalCity: () => 'Bitte geben Sie Ihre PLZ und Ihren Ort ein, z. B. 80331 München.',
+    minlen: (f, kind, n) => `Bitte geben Sie mindestens ${n} Zeichen ein.`,
+    maxlen: (f, kind, n) => `Bitte halten Sie diesen Text auf höchstens ${n} Zeichen.`
   };
 
   Molofy.schemas = {
     visitor: {
-      firstName: { label: 'your first name', short: 'first name', rules: ['required', 'name'] },
-      lastName: { label: 'your last name', short: 'last name', rules: ['required', 'name'] },
-      email: { label: 'your email address', rules: ['required', 'email'] },
-      phone: { label: 'your phone number', rules: ['required', 'phone'] },
-      referral: { label: 'how you heard about us', rules: ['required'] },
-      street: { label: 'your street and house number', rules: ['required', 'street'] },
-      postalCity: { label: 'your postal code and city', rules: ['required', 'postalCity'] },
-      country: { label: 'your country', rules: ['required'] },
-      requests: { label: 'special requests', rules: ['maxlen:500'] },
-      newsletter: { label: 'newsletter', rules: [] }
+      firstName: { label: 'Ihren Vornamen', short: 'Vornamen', rules: ['required', 'name'] },
+      lastName: { label: 'Ihren Nachnamen', short: 'Nachnamen', rules: ['required', 'name'] },
+      email: { label: 'Ihre E-Mail-Adresse', rules: ['required', 'email'] },
+      phone: { label: 'Ihre Telefonnummer', rules: ['required', 'phone'] },
+      referral: { label: 'aus, wie Sie auf uns aufmerksam geworden sind', rules: ['required'] },
+      street: { label: 'Ihre Straße und Hausnummer', rules: ['required', 'street'] },
+      postalCity: { label: 'Ihre PLZ und Ihren Ort', rules: ['required', 'postalCity'] },
+      country: { label: 'Ihr Land', rules: ['required'] },
+      requests: { label: 'Besondere Wünsche', rules: ['maxlen:500'] },
+      newsletter: { label: 'Newsletter', rules: [] }
     }
   };
 
@@ -96,7 +96,7 @@
         const invalid = this.validateAll();
         if (invalid.length) {
           if (this.alert) {
-            this.alert.innerHTML = `${icon('alert')}<span>Please correct the ${invalid.length === 1 ? 'highlighted field' : `${invalid.length} highlighted fields`} below.</span>`;
+            this.alert.innerHTML = `${icon('alert')}<span>Bitte korrigieren Sie ${invalid.length === 1 ? 'das markierte Feld' : `die ${invalid.length} markierten Felder`} unten.</span>`;
             this.alert.hidden = false;
           }
           invalid[0].focus();

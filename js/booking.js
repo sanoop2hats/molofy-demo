@@ -78,8 +78,8 @@
   };
 
   Molofy.guestText = (d) => {
-    const parts = [fmt.plural(d.adults, 'adult', 'adults')];
-    if (d.children) parts.push(fmt.plural(d.children, 'child', 'children'));
+    const parts = [fmt.plural(d.adults, 'Erwachsener', 'Erwachsene')];
+    if (d.children) parts.push(fmt.plural(d.children, 'Kind', 'Kinder'));
     return parts.join(', ');
   };
 
@@ -90,10 +90,10 @@
     const lines = [];
 
     if (draft.adults) {
-      lines.push({ label: fmt.plural(draft.adults, 'Adult', 'Adults'), detail: `${draft.adults} × ${fmt.money(adultPrice)}`, amount: draft.adults * adultPrice });
+      lines.push({ label: fmt.plural(draft.adults, 'Erwachsener', 'Erwachsene'), detail: `${draft.adults} × ${fmt.money(adultPrice)}`, amount: draft.adults * adultPrice });
     }
     if (draft.children) {
-      lines.push({ label: fmt.plural(draft.children, 'Child', 'Children'), detail: `${draft.children} × ${fmt.money(childPrice)}`, amount: draft.children * childPrice });
+      lines.push({ label: fmt.plural(draft.children, 'Kind', 'Kinder'), detail: `${draft.children} × ${fmt.money(childPrice)}`, amount: draft.children * childPrice });
     }
 
     const total = lines.reduce((sum, l) => sum + l.amount, 0);
@@ -161,8 +161,8 @@
       const m = this.view.getMonth();
       const offset = (new Date(y, m, 1).getDay() + 6) % 7;
       const days = new Date(y, m + 1, 0).getDate();
-      const weekdays = this.compact ? ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-      const label = this.view.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+      const weekdays = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+      const label = this.view.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
 
       let cells = '<span class="cal-empty"></span>'.repeat(offset);
       for (let d = 1; d <= days; d += 1) {
@@ -172,10 +172,10 @@
         const disabled = a.free === 0;
         let text = '';
         let status = '';
-        if (a.status === 'past') status = 'not bookable';
-        else if (a.status === 'closed') { text = 'No tour'; status = 'no tour on this day'; }
-        else if (a.status === 'full') { text = '0 seats'; status = 'fully booked'; }
-        else { text = `${a.free} ${a.free === 1 ? 'seat' : 'seats'}`; status = text; }
+        if (a.status === 'past') status = 'nicht buchbar';
+        else if (a.status === 'closed') { text = 'Keine Fahrt'; status = 'keine Fahrt an diesem Tag'; }
+        else if (a.status === 'full') { text = '0 frei'; status = 'ausgebucht'; }
+        else { text = `${a.free} frei`; status = text; }
 
         cells += `
           <button type="button" class="cal-day is-${a.status}${isSelected ? ' is-selected' : ''}" data-date="${iso}"
@@ -188,18 +188,18 @@
       this.el.innerHTML = `
         <div class="cal${this.compact ? ' cal--compact' : ''}">
           <div class="cal-head">
-            <button type="button" class="cal-nav" data-cal="prev" aria-label="Previous month" ${this.view <= this.minMonth ? 'disabled' : ''}>${icon('chevron-left')}</button>
+            <button type="button" class="cal-nav" data-cal="prev" aria-label="Vorheriger Monat" ${this.view <= this.minMonth ? 'disabled' : ''}>${icon('chevron-left')}</button>
             <p class="cal-month" aria-live="polite">${label}</p>
-            <button type="button" class="cal-nav" data-cal="next" aria-label="Next month" ${this.view >= this.maxMonth ? 'disabled' : ''}>${icon('chevron-right')}</button>
+            <button type="button" class="cal-nav" data-cal="next" aria-label="Nächster Monat" ${this.view >= this.maxMonth ? 'disabled' : ''}>${icon('chevron-right')}</button>
           </div>
           <div class="cal-grid">
             ${weekdays.map((w) => `<span class="cal-wd" aria-hidden="true">${w}</span>`).join('')}
             ${cells}
           </div>
           <ul class="cal-legend">
-            <li><span class="dot dot--ok"></span>Available</li>
-            <li><span class="dot dot--few"></span>Few places</li>
-            <li><span class="dot dot--full"></span>Fully booked</li>
+            <li><span class="dot dot--ok"></span>Verfügbar</li>
+            <li><span class="dot dot--few"></span>Wenige Plätze</li>
+            <li><span class="dot dot--full"></span>Ausgebucht</li>
           </ul>
         </div>`;
     }
@@ -208,10 +208,10 @@
 
   /* ---------- Shared flow UI ---------- */
   const STEPS = [
-    { label: 'Choose boat', href: 'boats.html' },
-    { label: 'Date & guests', href: 'booking.html' },
-    { label: 'Your details', href: 'visitor-information.html' },
-    { label: 'Review & confirm', href: 'booking-summary.html' }
+    { label: 'Boot wählen', href: 'boats.html' },
+    { label: 'Datum & Gäste', href: 'booking.html' },
+    { label: 'Ihre Daten', href: 'visitor-information.html' },
+    { label: 'Prüfen & bestätigen', href: 'booking-summary.html' }
   ];
 
   Molofy.renderStepper = function (current) {
@@ -244,11 +244,11 @@
   function totalsHtml(price) {
     return `
       <dl class="sum-totals">
-        <div class="sum-row sum-row--total"><dt>Total price</dt><dd>${fmt.money(price.total)}</dd></div>
-        <div class="sum-row"><dt>Deposit online (10%)</dt><dd>${fmt.money(price.deposit)}</dd></div>
-        <div class="sum-row"><dt>On board (cash or card)</dt><dd>${fmt.money(price.onBoard)}</dd></div>
+        <div class="sum-row sum-row--total"><dt>Gesamtpreis</dt><dd>${fmt.money(price.total)}</dd></div>
+        <div class="sum-row"><dt>Anzahlung online (10 %)</dt><dd>${fmt.money(price.deposit)}</dd></div>
+        <div class="sum-row"><dt>Vor Ort zu zahlen (bar oder Karte)</dt><dd>${fmt.money(price.onBoard)}</dd></div>
       </dl>
-      <div class="sum-today"><span>Pay today</span><strong>${fmt.money(price.deposit)}</strong></div>`;
+      <div class="sum-today"><span>Heute zu zahlen</span><strong>${fmt.money(price.deposit)}</strong></div>`;
   }
 
   /* Summary card used on the booking and visitor pages */
@@ -263,15 +263,15 @@
         <div class="summary-card__body">
           <h2 class="summary-card__title">${escape(boat.headline)}</h2>
           <dl class="sum-list">
-            <div class="sum-row"><dt>Date</dt><dd>${draft.date ? fmt.date(draft.date) : '<span class="muted">Select a date</span>'}</dd></div>
-            <div class="sum-row"><dt>Guests</dt><dd>${Molofy.guestText(draft)}</dd></div>
-            <div class="sum-row"><dt>Time</dt><dd>${escape(boat.time)}</dd></div>
-            <div class="sum-row"><dt>Departure</dt><dd>${escape(Molofy.locationLabel(boat.location))}</dd></div>
+            <div class="sum-row"><dt>Datum</dt><dd>${draft.date ? fmt.date(draft.date) : '<span class="muted">Datum wählen</span>'}</dd></div>
+            <div class="sum-row"><dt>Gäste</dt><dd>${Molofy.guestText(draft)}</dd></div>
+            <div class="sum-row"><dt>Uhrzeit</dt><dd>${escape(boat.time)}</dd></div>
+            <div class="sum-row"><dt>Abfahrt</dt><dd>${escape(Molofy.locationLabel(boat.location))}</dd></div>
           </dl>
           <dl class="sum-lines">${priceRows(price)}</dl>
           ${totalsHtml(price)}
-          <p class="sum-note">Prices may change monthly. The final price is shown at booking. All prices are final — there are no additional charges.</p>
-          ${opts.editHref ? `<a class="link-btn sum-edit" href="${opts.editHref}">${icon('edit')} Edit booking</a>` : ''}
+          <p class="sum-note">Die Preise können sich monatlich ändern. Der endgültige Preis wird bei der Buchung angezeigt. Alle Preise sind Endpreise, es fallen keine zusätzlichen Kosten an.</p>
+          ${opts.editHref ? `<a class="link-btn sum-edit" href="${opts.editHref}">${icon('edit')} Buchung bearbeiten</a>` : ''}
           ${opts.action || ''}
         </div>
       </div>`;
@@ -300,36 +300,36 @@
     const boat = Molofy.getBoat(draft.boatId);
 
     if (!boat) {
-      setBackLink('boats.html', 'Back to all boats');
+      setBackLink('boats.html', 'Zurück zu den Booten');
       app.innerHTML = `
         <div class="section-head chooser-head">
-          <span class="eyebrow">Choose your boat</span>
-          <h2 class="section-title">Which boat would you like <em>to book?</em></h2>
-          <p class="section-text">Choose one of our experiences to start your booking.</p>
+          <span class="eyebrow">Boot auswählen</span>
+          <h2 class="section-title">Welches Boot möchten Sie <em>buchen?</em></h2>
+          <p class="section-text">Wählen Sie eines unserer Erlebnisse, um Ihre Buchung zu starten.</p>
         </div>
         <div class="boat-grid">${Molofy.boats.map((b) => Molofy.renderBoatCard(b, { book: true })).join('')}</div>`;
       Molofy.renderStepper(0);
       return;
     }
 
-    setBackLink(Molofy.boatUrl(boat), 'Back to boat details');
+    setBackLink(Molofy.boatUrl(boat), 'Zurück zu den Bootsdetails');
 
     /* Sanitise stored values (e.g. a date that has passed since last visit) */
     if (draft.date && Molofy.getAvailability(boat, draft.date).free === 0) {
       draft = Molofy.booking.save({ date: null });
-      Molofy.toast('Your previously selected date is no longer available. Please pick a new one.', 'info');
+      Molofy.toast('Ihr zuvor gewähltes Datum ist nicht mehr verfügbar. Bitte wählen Sie ein neues.', 'info');
     }
 
-    const guestRow = (key, label, singular, ages) => `
+    const guestRow = (key, label, ages) => `
       <div class="guest-row">
         <div class="counter">
-          <button type="button" class="counter__btn" data-guest="${key}" data-dir="-1" aria-label="Remove one ${singular}">${icon('minus')}</button>
+          <button type="button" class="counter__btn" data-guest="${key}" data-dir="-1" aria-label="${label} verringern">${icon('minus')}</button>
           <div class="counter__value">
             <output id="${key}Out" aria-live="polite">${draft[key]}</output>
             <span>${label}</span>
             <small>(${ages})</small>
           </div>
-          <button type="button" class="counter__btn" data-guest="${key}" data-dir="1" aria-label="Add one ${singular}">${icon('plus')}</button>
+          <button type="button" class="counter__btn" data-guest="${key}" data-dir="1" aria-label="${label} erhöhen">${icon('plus')}</button>
         </div>
         <p class="guest-price" id="${key}Price"></p>
       </div>`;
@@ -338,27 +338,27 @@
       <div class="flow-layout">
         <div class="flow-main">
           <section class="card step-card" id="stepDate" aria-labelledby="stepDateTitle">
-            <span class="step-label">Step 1</span>
-            <h2 class="step-title" id="stepDateTitle">Choose your date</h2>
+            <span class="step-label">Schritt 1</span>
+            <h2 class="step-title" id="stepDateTitle">Datum wählen</h2>
             <div id="bookingCalendar"></div>
             <p class="step-error" id="dateError" role="alert" hidden></p>
             <div class="time-block">
-              <h3 class="block-title">Time &amp; duration</h3>
+              <h3 class="block-title">Uhrzeit &amp; Dauer</h3>
               <p class="time-info">${icon('clock')}<strong>${escape(boat.time)}</strong><span>${escape(boat.duration)}</span></p>
             </div>
           </section>
 
           <section class="card step-card" id="stepGuests" aria-labelledby="stepGuestsTitle">
-            <span class="step-label">Step 2</span>
-            <h2 class="step-title" id="stepGuestsTitle">How many guests?</h2>
-            ${guestRow('adults', 'Adults', 'adult', '9–99 y.')}
-            ${guestRow('children', 'Children', 'child', '2–8 y.')}
+            <span class="step-label">Schritt 2</span>
+            <h2 class="step-title" id="stepGuestsTitle">Wie viele Gäste?</h2>
+            ${guestRow('adults', 'Erwachsene', '9–99 J.')}
+            ${guestRow('children', 'Kinder', '2–8 J.')}
             <p class="hint" id="guestNote"></p>
             <p class="step-error" id="guestError" role="alert" hidden></p>
           </section>
 
           <div class="flow-actions">
-            <a class="btn btn-ghost" href="${Molofy.boatUrl(boat)}">${icon('arrow-left')} Boat details</a>
+            <a class="btn btn-ghost" href="${Molofy.boatUrl(boat)}">${icon('arrow-left')} Bootsdetails</a>
           </div>
         </div>
         <aside class="flow-aside" id="summaryAside"></aside>
@@ -385,21 +385,21 @@
 
       $('#adultsOut').textContent = draft.adults;
       $('#childrenOut').textContent = draft.children;
-      $('#adultsPrice').textContent = `${fmt.money(price.adultPrice)} per person`;
-      $('#childrenPrice').textContent = `${fmt.money(price.childPrice)} per child`;
+      $('#adultsPrice').textContent = `${fmt.money(price.adultPrice)} pro Person`;
+      $('#childrenPrice').textContent = `${fmt.money(price.childPrice)} pro Kind`;
       $('[data-guest="adults"][data-dir="-1"]').disabled = draft.adults <= 1;
       $('[data-guest="children"][data-dir="-1"]').disabled = draft.children <= 0;
       $$('[data-dir="1"]').forEach((b) => { b.disabled = total >= max; });
 
-      $('#guestNote').innerHTML = `${icon('users')}<span>Max. ${boat.capacity} guests in total${draft.date ? ` · <strong>${max} ${max === 1 ? 'place' : 'places'} left</strong> on ${fmt.dateShort(draft.date)}` : ''}</span>`;
+      $('#guestNote').innerHTML = `${icon('users')}<span>Max. ${boat.capacity} Gäste insgesamt${draft.date ? ` · <strong>${max} ${max === 1 ? 'Platz' : 'Plätze'} frei</strong> am ${fmt.dateShort(draft.date)}` : ''}</span>`;
       if (total > max) {
-        showError(guestError, `Only ${max} ${max === 1 ? 'place is' : 'places are'} left on this date. Please reduce the number of guests or choose another date.`);
+        showError(guestError, `Nur noch ${max} ${max === 1 ? 'Platz ist' : 'Plätze sind'} an diesem Datum frei. Bitte reduzieren Sie die Gästezahl oder wählen Sie ein anderes Datum.`);
       } else if (!guestError.hidden) {
         showError(guestError, '');
       }
 
       $('#summaryAside').innerHTML = Molofy.renderSummaryCard(boat, draft, {
-        action: `<button type="button" class="btn btn-gold btn-block btn-lg" data-continue>Continue ${icon('arrow-right')}</button>`
+        action: `<button type="button" class="btn btn-gold btn-block btn-lg" data-continue>Weiter ${icon('arrow-right')}</button>`
       });
     };
 
@@ -431,18 +431,18 @@
     function proceed() {
       let firstError = null;
       if (!draft.date) {
-        showError(dateError, 'Please choose a date for your trip.');
+        showError(dateError, 'Bitte wählen Sie ein Datum für Ihre Fahrt.');
         firstError = firstError || $('#stepDate');
       }
       const total = draft.adults + draft.children;
       if (draft.adults < 1) {
-        showError(guestError, 'At least one adult is required for every booking.');
+        showError(guestError, 'Für jede Buchung ist mindestens ein Erwachsener erforderlich.');
         firstError = firstError || $('#stepGuests');
       } else if (draft.date && total > maxGuests()) {
         firstError = firstError || $('#stepGuests');
       }
       if (firstError) {
-        Molofy.toast('Please complete the highlighted steps to continue.', 'error');
+        Molofy.toast('Bitte vervollständigen Sie die markierten Schritte, um fortzufahren.', 'error');
         firstError.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
@@ -458,7 +458,7 @@
      ========================================================= */
   Molofy.pages.visitor = function () {
     Molofy.renderStepper(2);
-    setBackLink('booking.html', 'Back to date & guests');
+    setBackLink('booking.html', 'Zurück zu Datum & Gäste');
 
     const draft = Molofy.booking.get();
     const boat = Molofy.getBoat(draft.boatId);
@@ -466,13 +466,13 @@
 
     if (!Molofy.booking.isComplete(draft, boat)) {
       layout.innerHTML = boat
-        ? guardHtml('Your booking isn’t complete yet', 'Please choose a date and the number of guests before entering your details.', 'booking.html', 'Back to booking', 'calendar')
-        : guardHtml('No booking in progress', 'Choose a boat to start your booking. It only takes a minute.', 'boats.html', 'Explore our boats', 'ship');
+        ? guardHtml('Ihre Buchung ist noch nicht vollständig', 'Bitte wählen Sie ein Datum und die Anzahl der Gäste, bevor Sie Ihre Daten eingeben.', 'booking.html', 'Zurück zur Buchung', 'calendar')
+        : guardHtml('Keine laufende Buchung', 'Wählen Sie ein Boot, um Ihre Buchung zu starten. Das dauert nur eine Minute.', 'boats.html', 'Unsere Boote entdecken', 'ship');
       return;
     }
 
     $('#bookingOverview').innerHTML = Molofy.renderSummaryCard(boat, draft, { editHref: 'booking.html' });
-    $('#visitorCount').value = `${Molofy.guestText(draft)} (${draft.adults + draft.children} in total)`;
+    $('#visitorCount').value = `${Molofy.guestText(draft)} (${draft.adults + draft.children} insgesamt)`;
 
     const form = $('#visitorForm');
     const saved = store.get('visitor') || {};
@@ -516,21 +516,21 @@
   function visitorRows(v) {
     return [
       detailRow('Name', escape(`${v.firstName} ${v.lastName}`)),
-      detailRow('Email', escape(v.email)),
-      detailRow('Phone', escape(v.phone)),
-      detailRow('Address', `${escape(v.street)}<br>${escape(v.postalCity)}<br>${escape(v.country)}`),
-      detailRow('Found us via', escape(v.referral)),
-      detailRow('Special requests', v.requests ? escape(v.requests).replace(/\n/g, '<br>') : '<span class="muted">None</span>'),
-      detailRow('Newsletter', v.newsletter ? 'Yes, send me new experiences (double opt-in)' : 'No')
+      detailRow('E-Mail', escape(v.email)),
+      detailRow('Telefon', escape(v.phone)),
+      detailRow('Adresse', `${escape(v.street)}<br>${escape(v.postalCity)}<br>${escape(v.country)}`),
+      detailRow('Wie haben Sie von uns erfahren?', escape(v.referral)),
+      detailRow('Besondere Wünsche', v.requests ? escape(v.requests).replace(/\n/g, '<br>') : '<span class="muted">Keine</span>'),
+      detailRow('Newsletter', v.newsletter ? 'Ja, senden Sie mir neue Erlebnisse (Double-Opt-in)' : 'Nein')
     ].join('');
   }
 
   function bookingRows(boat, draft, price) {
     return [
-      detailRow('Date', `<strong>${fmt.date(draft.date)}</strong>`),
-      detailRow('Time', `${escape(boat.time)} <span class="muted">(${escape(boat.duration)})</span>`),
-      detailRow('Guests', `${Molofy.guestText(draft)} <span class="muted">· ${price.guests} in total</span>`),
-      detailRow('Departure', escape(boat.specs.Departure))
+      detailRow('Datum', `<strong>${fmt.date(draft.date)}</strong>`),
+      detailRow('Uhrzeit', `${escape(boat.time)} <span class="muted">(${escape(boat.duration)})</span>`),
+      detailRow('Gäste', `${Molofy.guestText(draft)} <span class="muted">· ${price.guests} insgesamt</span>`),
+      detailRow('Abfahrt', escape(boat.specs['Abfahrt']))
     ].join('');
   }
 
@@ -543,8 +543,8 @@
           <h3>${escape(boat.name)}</h3>
           <p>${escape(boat.headline)}</p>
           <ul class="review-boat__meta">
-            <li>${icon('map-pin')}${escape(boat.specs.Departure)}</li>
-            <li>${icon('ship')}${escape(boat.vessel)} · up to ${boat.capacity} guests</li>
+            <li>${icon('map-pin')}${escape(boat.specs['Abfahrt'])}</li>
+            <li>${icon('ship')}${escape(boat.vessel)} · bis zu ${boat.capacity} Gäste</li>
           </ul>
         </div>
       </div>`;
@@ -566,49 +566,49 @@
       renderReview();
     } else if (bookingOk) {
       Molofy.renderStepper(2);
-      setBackLink('visitor-information.html', 'Back to your details');
-      app.innerHTML = guardHtml('We still need your contact details', 'Please complete the visitor information form so we can prepare your final summary.', 'visitor-information.html', 'Enter your details', 'user');
+      setBackLink('visitor-information.html', 'Zurück zu Ihren Daten');
+      app.innerHTML = guardHtml('Wir benötigen noch Ihre Kontaktdaten', 'Bitte füllen Sie das Formular mit den Gästedaten aus, damit wir Ihre abschließende Übersicht vorbereiten können.', 'visitor-information.html', 'Ihre Daten eingeben', 'user');
     } else {
       Molofy.renderStepper(boat ? 1 : 0);
-      setBackLink(boat ? 'booking.html' : 'boats.html', 'Back');
+      setBackLink(boat ? 'booking.html' : 'boats.html', 'Zurück');
       app.innerHTML = boat
-        ? guardHtml('Your booking isn’t complete yet', 'Please choose an available date and the number of guests first.', 'booking.html', 'Back to booking', 'calendar')
-        : guardHtml('No booking in progress', 'Choose a boat to start your booking. It only takes a minute.', 'boats.html', 'Explore our boats', 'ship');
+        ? guardHtml('Ihre Buchung ist noch nicht vollständig', 'Bitte wählen Sie zuerst ein verfügbares Datum und die Anzahl der Gäste.', 'booking.html', 'Zurück zur Buchung', 'calendar')
+        : guardHtml('Keine laufende Buchung', 'Wählen Sie ein Boot, um Ihre Buchung zu starten. Das dauert nur eine Minute.', 'boats.html', 'Unsere Boote entdecken', 'ship');
     }
 
     function renderReview() {
       Molofy.renderStepper(3);
-      setBackLink('visitor-information.html', 'Back to your details');
+      setBackLink('visitor-information.html', 'Zurück zu Ihren Daten');
       const price = Molofy.calcPrice(boat, draft);
 
       app.innerHTML = `
         <div class="flow-layout">
           <div class="flow-main">
             <section class="card review-card">
-              <span class="step-label">Step 4 · Final preview</span>
-              <h2 class="step-title">Please check your booking</h2>
-              <p class="muted">Review every detail before you confirm. You can still change anything.</p>
+              <span class="step-label">Schritt 4 · Abschließende Vorschau</span>
+              <h2 class="step-title">Bitte prüfen Sie Ihre Buchung</h2>
+              <p class="muted">Prüfen Sie alle Angaben, bevor Sie bestätigen. Sie können noch alles ändern.</p>
               ${boatBlock(boat)}
             </section>
 
             <section class="card review-card">
               <header class="review-head">
-                <h3>${icon('calendar')}Booking details</h3>
-                <a class="link-btn" href="booking.html">${icon('edit')} Edit</a>
+                <h3>${icon('calendar')}Buchungsdetails</h3>
+                <a class="link-btn" href="booking.html">${icon('edit')} Bearbeiten</a>
               </header>
               <dl class="info-list">${bookingRows(boat, draft, price)}</dl>
             </section>
 
             <section class="card review-card">
               <header class="review-head">
-                <h3>${icon('user')}Visitor information</h3>
-                <a class="link-btn" href="visitor-information.html">${icon('edit')} Edit</a>
+                <h3>${icon('user')}Gästedaten</h3>
+                <a class="link-btn" href="visitor-information.html">${icon('edit')} Bearbeiten</a>
               </header>
               <dl class="info-list">${visitorRows(visitor)}</dl>
             </section>
 
             <section class="card review-card">
-              <header class="review-head"><h3>${icon('cloud-sun')}Weather &amp; Cancellation</h3></header>
+              <header class="review-head"><h3>${icon('cloud-sun')}Wetter &amp; Stornierung</h3></header>
               <ul class="policy-list">${boat.policy.map((p) => `<li>${icon('check')}${escape(p)}</li>`).join('')}</ul>
             </section>
           </div>
@@ -616,17 +616,17 @@
           <aside class="flow-aside">
             <div class="summary-card card">
               <div class="summary-card__body">
-                <h2 class="summary-card__title">Price breakdown</h2>
+                <h2 class="summary-card__title">Preisübersicht</h2>
                 <dl class="sum-list">
-                  <div class="sum-row"><dt>Date</dt><dd>${fmt.date(draft.date)}</dd></div>
-                  <div class="sum-row"><dt>Guests</dt><dd>${Molofy.guestText(draft)}</dd></div>
-                  <div class="sum-row"><dt>Time</dt><dd>${escape(boat.time)}</dd></div>
+                  <div class="sum-row"><dt>Datum</dt><dd>${fmt.date(draft.date)}</dd></div>
+                  <div class="sum-row"><dt>Gäste</dt><dd>${Molofy.guestText(draft)}</dd></div>
+                  <div class="sum-row"><dt>Uhrzeit</dt><dd>${escape(boat.time)}</dd></div>
                 </dl>
                 <dl class="sum-lines">${priceRows(price)}</dl>
                 ${totalsHtml(price)}
-                <button type="button" class="btn btn-gold btn-block btn-lg" id="confirmBtn">Confirm booking</button>
-                <p class="legal">By booking you accept our <button type="button" class="link-btn" data-dialog="terms">terms and conditions</button> and <button type="button" class="link-btn" data-dialog="privacy">privacy policy</button>.</p>
-                <p class="legal">Fixed-date leisure services have no 14-day withdrawal right (§ 312g(2) No. 9 BGB). By clicking, you expressly agree to the immediate and full provision of the booking and intermediary service, extinguishing any withdrawal right (§ 356(4) BGB).</p>
+                <button type="button" class="btn btn-gold btn-block btn-lg" id="confirmBtn">Buchung bestätigen</button>
+                <p class="legal">Mit Ihrer Buchung akzeptieren Sie unsere <button type="button" class="link-btn" data-dialog="terms">Allgemeinen Geschäftsbedingungen</button> und unsere <button type="button" class="link-btn" data-dialog="privacy">Datenschutzerklärung</button>.</p>
+                <p class="legal">Für Freizeitdienstleistungen mit festem Termin besteht kein 14-tägiges Widerrufsrecht (§ 312g Abs. 2 Nr. 9 BGB). Mit Ihrem Klick stimmen Sie ausdrücklich der sofortigen und vollständigen Erbringung der Buchungs- und Vermittlungsleistung zu und nehmen zur Kenntnis, dass Ihr Widerrufsrecht dadurch erlischt (§ 356 Abs. 4 BGB).</p>
               </div>
             </div>
           </aside>
@@ -637,7 +637,7 @@
         if (btn.disabled) return;
         btn.disabled = true;
         btn.classList.add('is-loading');
-        btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Confirming…';
+        btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Wird bestätigt …';
         setTimeout(() => {
           const record = {
             reference: generateReference(draft.date),
@@ -660,13 +660,13 @@
     function renderConfirmed(record) {
       const cBoat = Molofy.getBoat(record.boatId);
       if (!cBoat) {
-        app.innerHTML = guardHtml('Booking not found', 'We couldn’t load this booking.', 'index.html', 'Back to home');
+        app.innerHTML = guardHtml('Buchung nicht gefunden', 'Diese Buchung konnte nicht geladen werden.', 'index.html', 'Zurück zur Startseite');
         return;
       }
       Molofy.renderStepper(4);
-      setBackLink('index.html', 'Back to home');
-      $('.flow-title').textContent = 'Booking confirmed';
-      document.title = `Booking ${record.reference} – MOLOFY`;
+      setBackLink('index.html', 'Zurück zur Startseite');
+      $('.flow-title').textContent = 'Buchung bestätigt';
+      document.title = `Buchung ${record.reference} – MOLOFY`;
 
       const v = record.visitor;
       const p = record.price;
@@ -674,12 +674,12 @@
       const leadGuest = `${v.firstName} ${v.lastName}`;
       const boardingTime = cBoat.time.split('–')[0].trim();
       const qr = Molofy.qr([
-        'MOLOFY BOARDING PASS',
-        `Ref: ${record.reference}`,
-        `Boat: ${cBoat.name}`,
-        `Date: ${b.date} ${boardingTime}`,
-        `Guests: ${Molofy.guestText(b)}`,
-        `Lead guest: ${leadGuest}`
+        'MOLOFY BORDKARTE (DEMO)',
+        `Buchungsnummer: ${record.reference}`,
+        `Boot: ${cBoat.name}`,
+        `Datum und Uhrzeit: ${fmt.date(b.date)}, ${boardingTime} Uhr`,
+        `Gäste: ${Molofy.guestText(b)}`,
+        `Hauptgast: ${leadGuest}`
       ].join('\n'));
 
       app.innerHTML = `
@@ -687,84 +687,84 @@
           <div class="confirm-icon" aria-hidden="true">
             <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
           </div>
-          <span class="step-label">Booking confirmed</span>
-          <h2 class="confirm-title">Thank you, ${escape(v.firstName)}! Your day on the water is booked.</h2>
-          <p class="confirm-text">We’ve received your booking for <strong>${escape(cBoat.name)}</strong> on <strong>${fmt.date(b.date)}</strong>. A confirmation would be sent to <strong>${escape(v.email)}</strong>.</p>
+          <span class="step-label">Buchung bestätigt</span>
+          <h2 class="confirm-title">Vielen Dank, ${escape(v.firstName)}! Ihr Tag auf dem Wasser ist gebucht.</h2>
+          <p class="confirm-text">Wir haben Ihre Buchung für <strong>${escape(cBoat.name)}</strong> am <strong>${fmt.date(b.date)}</strong> erhalten. Eine Bestätigung würde an <strong>${escape(v.email)}</strong> gesendet.</p>
           <div class="ref-box">
-            <span>Booking reference</span>
+            <span>Buchungsnummer</span>
             <strong id="refCode">${record.reference}</strong>
-            <button type="button" class="btn btn-light btn-sm" id="copyRef">${icon('copy')} Copy</button>
+            <button type="button" class="btn btn-light btn-sm" id="copyRef">${icon('copy')} Kopieren</button>
           </div>
         </section>
 
         <section class="card boarding-pass" aria-labelledby="passTitle">
-          <div class="boarding-pass__qr">${Molofy.qrSvg(qr, `Boarding QR code for booking ${record.reference}`)}</div>
+          <div class="boarding-pass__qr">${Molofy.qrSvg(qr, `QR-Code zur Bordkarte für Buchung ${record.reference}`)}</div>
           <div class="boarding-pass__body">
-            <span class="step-label">${icon('scan')} Boarding pass</span>
-            <h3 id="passTitle">Show this QR code when you board</h3>
-            <p class="muted">The crew scans it at the meeting point to check your group in. Save it to your phone or print this page.</p>
+            <span class="step-label">${icon('scan')} Bordkarte</span>
+            <h3 id="passTitle">Zeigen Sie diesen QR-Code beim Einsteigen vor</h3>
+            <p class="muted">Die Crew scannt ihn am Treffpunkt, um Ihre Gruppe einzuchecken. Speichern Sie ihn auf Ihrem Smartphone oder drucken Sie diese Seite aus.</p>
             <dl class="pass-list">
-              <div><dt>Reference</dt><dd>${record.reference}</dd></div>
-              <div><dt>Date</dt><dd>${fmt.dateShort(b.date)}</dd></div>
-              <div><dt>Boarding</dt><dd>${escape(boardingTime)}</dd></div>
-              <div><dt>Guests</dt><dd>${p.guests}</dd></div>
-              <div><dt>Lead guest</dt><dd>${escape(leadGuest)}</dd></div>
+              <div><dt>Buchungsnummer</dt><dd>${record.reference}</dd></div>
+              <div><dt>Datum</dt><dd>${fmt.dateShort(b.date)}</dd></div>
+              <div><dt>Einstieg</dt><dd>${escape(boardingTime)}</dd></div>
+              <div><dt>Gäste</dt><dd>${p.guests}</dd></div>
+              <div><dt>Hauptgast</dt><dd>${escape(leadGuest)}</dd></div>
             </dl>
-            <a class="btn btn-gold btn-sm" href="${Molofy.qrPng(qr, 12)}" download="molofy-boarding-${record.reference}.png">${icon('download')} Download QR code</a>
+            <a class="btn btn-gold btn-sm" href="${Molofy.qrPng(qr, 12)}" download="molofy-boarding-${record.reference}.png">${icon('download')} QR-Code herunterladen</a>
           </div>
         </section>
 
         <div class="confirm-grid">
           <section class="card review-card">
-            <header class="review-head"><h3>${icon('ship')}Selected boat</h3></header>
+            <header class="review-head"><h3>${icon('ship')}Gewähltes Boot</h3></header>
             ${boatBlock(cBoat)}
           </section>
 
           <section class="card review-card">
-            <header class="review-head"><h3>${icon('calendar')}Booking details</h3></header>
+            <header class="review-head"><h3>${icon('calendar')}Buchungsdetails</h3></header>
             <dl class="info-list">${bookingRows(cBoat, b, p)}</dl>
           </section>
 
           <section class="card review-card">
-            <header class="review-head"><h3>${icon('user')}Visitor contact</h3></header>
+            <header class="review-head"><h3>${icon('user')}Kontaktdaten</h3></header>
             <dl class="info-list">
               ${detailRow('Name', escape(`${v.firstName} ${v.lastName}`))}
-              ${detailRow('Email', escape(v.email))}
-              ${detailRow('Phone', escape(v.phone))}
-              ${detailRow('Address', `${escape(v.street)}, ${escape(v.postalCity)}, ${escape(v.country)}`)}
-              ${v.requests ? detailRow('Special requests', escape(v.requests).replace(/\n/g, '<br>')) : ''}
+              ${detailRow('E-Mail', escape(v.email))}
+              ${detailRow('Telefon', escape(v.phone))}
+              ${detailRow('Adresse', `${escape(v.street)}, ${escape(v.postalCity)}, ${escape(v.country)}`)}
+              ${v.requests ? detailRow('Besondere Wünsche', escape(v.requests).replace(/\n/g, '<br>')) : ''}
             </dl>
           </section>
 
           <section class="card review-card">
-            <header class="review-head"><h3>${icon('wallet')}Price breakdown</h3></header>
+            <header class="review-head"><h3>${icon('wallet')}Preisübersicht</h3></header>
             <dl class="sum-lines">${priceRows(p)}</dl>
             <dl class="sum-totals">
-              <div class="sum-row sum-row--total"><dt>Total booking amount</dt><dd>${fmt.money(p.total)}</dd></div>
-              <div class="sum-row"><dt>Deposit (paid online)</dt><dd>${fmt.money(p.deposit)}</dd></div>
-              <div class="sum-row sum-row--due"><dt>Due on board (cash or card)</dt><dd>${fmt.money(p.onBoard)}</dd></div>
+              <div class="sum-row sum-row--total"><dt>Gesamtbetrag der Buchung</dt><dd>${fmt.money(p.total)}</dd></div>
+              <div class="sum-row"><dt>Anzahlung (online bezahlt)</dt><dd>${fmt.money(p.deposit)}</dd></div>
+              <div class="sum-row sum-row--due"><dt>Vor Ort zu zahlen (bar oder Karte)</dt><dd>${fmt.money(p.onBoard)}</dd></div>
             </dl>
           </section>
         </div>
 
         <section class="card next-steps">
-          <h3>What happens next?</h3>
+          <h3>Wie geht es weiter?</h3>
           <ol>
-            <li><span>${icon('mail')}</span><div><strong>Check your inbox</strong><p>Your booking confirmation and meeting point details would arrive by email.</p></div></li>
-            <li><span>${icon('map-pin')}</span><div><strong>Arrive 20 minutes early</strong><p>The exact meeting point in ${escape(Molofy.locationLabel(cBoat.location))} is sent 24 hours before departure. Be there before ${escape(boardingTime)} and show your boarding QR code.</p></div></li>
-            <li><span>${icon('wallet')}</span><div><strong>Pay the rest on board</strong><p>${fmt.money(p.onBoard)} in cash or by card. Bring swimwear, a towel and sun protection.</p></div></li>
+            <li><span>${icon('mail')}</span><div><strong>Prüfen Sie Ihr Postfach</strong><p>Ihre Buchungsbestätigung und die Angaben zum Treffpunkt würden per E-Mail eintreffen.</p></div></li>
+            <li><span>${icon('map-pin')}</span><div><strong>20 Minuten früher da sein</strong><p>Der genaue Treffpunkt in ${escape(Molofy.locationLabel(cBoat.location))} wird 24 Stunden vor der Abfahrt mitgeteilt. Seien Sie vor ${escape(boardingTime)} da und zeigen Sie Ihren QR-Code zum Einsteigen vor.</p></div></li>
+            <li><span>${icon('wallet')}</span><div><strong>Den Rest vor Ort bezahlen</strong><p>${fmt.money(p.onBoard)} bar oder mit Karte. Bringen Sie Badebekleidung, ein Handtuch und Sonnenschutz mit.</p></div></li>
           </ol>
         </section>
 
         <div class="confirm-actions">
-          <a class="btn btn-gold btn-lg" href="index.html">${icon('arrow-left')} Back to home</a>
-          <button type="button" class="btn btn-outline btn-lg" data-print>${icon('printer')} Print summary</button>
-          <a class="btn btn-ghost btn-lg" href="boats.html">Book another experience</a>
+          <a class="btn btn-gold btn-lg" href="index.html">${icon('arrow-left')} Zurück zur Startseite</a>
+          <button type="button" class="btn btn-outline btn-lg" data-print>${icon('printer')} Übersicht drucken</button>
+          <a class="btn btn-ghost btn-lg" href="boats.html">Weiteres Erlebnis buchen</a>
         </div>`;
 
       $('[data-print]', app).addEventListener('click', () => window.print());
       $('#copyRef').addEventListener('click', () => {
-        const done = () => Molofy.toast('Booking reference copied.', 'success');
+        const done = () => Molofy.toast('Buchungsnummer kopiert.', 'success');
         if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(record.reference).then(done, () => {});
         else {
           const range = document.createRange();
