@@ -93,7 +93,6 @@
   /* Home */
   .hero { min-height: auto; padding-bottom: 130px; }
   .hero__inner { flex-direction: column; align-items: flex-start; }
-  .hero__badges { display: none; }
   .hero__scroll { display: none; }
   .hero__overlay { background: linear-gradient(180deg, rgba(6, 20, 38, .55), rgba(6, 20, 38, .7)); }
   .trust-strip { grid-template-columns: repeat(2, 1fr); }
@@ -223,8 +222,6 @@
 }
 
 @media (max-width: 560px) {
-  .search-form { grid-template-columns: 1fr 1fr; }
-  .search-field:first-child, .search-field:nth-child(4) { grid-column: 1 / -1; }
   .trust-strip { grid-template-columns: 1fr; }
   .trust-strip li + li { border-left: 0; border-top: 1px solid var(--line); }
   .about__stats { gap: 8px; }

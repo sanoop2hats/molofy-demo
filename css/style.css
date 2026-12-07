@@ -66,7 +66,7 @@ body {
   font-size: 15.5px;
   line-height: 1.7;
   color: var(--text);
-  background: var(--cream);
+  /* background: var(--cream); */
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -680,6 +680,25 @@ small { font-size: .82em; }
 }
 .state-card h1, .state-card h2 { font-size: 1.7rem; }
 .state-card p, .empty-state p { color: var(--muted); }
+
+.boats-list { padding-top: 24px; }
+
+.search-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 28px;
+  padding: 14px 20px;
+  border: 1px solid var(--gold-300);
+  border-radius: var(--radius);
+  background: var(--gold-100);
+  font-size: 14px;
+}
+.search-summary[hidden] { display: none; }
+.search-summary p { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--ink); }
+.search-summary .icon { color: var(--gold-600); }
 
 /* ---------- Breadcrumbs ---------- */
 .breadcrumbs ol {

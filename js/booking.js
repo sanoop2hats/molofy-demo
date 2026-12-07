@@ -222,7 +222,7 @@
 
   /* ---------- Shared flow UI ---------- */
   const STEPS = [
-    { label: 'Choose boat', href: 'index.html#boats' },
+    { label: 'Choose boat', href: 'boats.html' },
     { label: 'Date & guests', href: 'booking.html' },
     { label: 'Your details', href: 'visitor-information.html' },
     { label: 'Review & confirm', href: 'booking-summary.html' }
@@ -232,11 +232,14 @@
     const el = $('#flowStepper');
     if (!el) return;
     const draft = Molofy.booking.get();
+    const gaps = STEPS.length - 1;
+    el.style.setProperty('--progress', Math.min(current / gaps, 1));
     el.innerHTML = STEPS.map((step, i) => {
       const href = i === 0 && draft.boatId ? `boat-details.html?id=${draft.boatId}` : step.href;
       const state = i < current ? 'is-done' : i === current ? 'is-current' : '';
       const marker = `<span class="stepper__num">${i < current ? icon('check') : i + 1}</span><span class="stepper__label">${step.label}</span>`;
-      return `<li class="stepper__item ${state}">${i < current ? `<a href="${href}">${marker}</a>` : `<span ${i === current ? 'aria-current="step"' : ''}>${marker}</span>`}</li>`;
+      const inner = i < current ? `<a href="${href}">${marker}</a>` : `<span ${i === current ? 'aria-current="step"' : ''}>${marker}</span>`;
+      return `<li class="stepper__item ${state}" style="--p: ${i / gaps}">${inner}</li>`;
     }).join('');
   };
 
@@ -313,7 +316,7 @@
     const boat = Molofy.getBoat(draft.boatId);
 
     if (!boat) {
-      setBackLink('index.html#boats', 'Back to all boats');
+      setBackLink('boats.html', 'Back to all boats');
       app.innerHTML = `
         <div class="section-head chooser-head">
           <span class="eyebrow">Choose your boat</span>
@@ -523,7 +526,7 @@
     if (!Molofy.booking.isComplete(draft, boat)) {
       layout.innerHTML = boat
         ? guardHtml('Your booking isn’t complete yet', 'Please choose a date and the number of guests before entering your details.', 'booking.html', 'Back to booking', 'calendar')
-        : guardHtml('No booking in progress', 'Choose a boat to start your booking. It only takes a minute.', 'index.html#boats', 'Explore our boats', 'ship');
+        : guardHtml('No booking in progress', 'Choose a boat to start your booking. It only takes a minute.', 'boats.html', 'Explore our boats', 'ship');
       return;
     }
 
@@ -630,10 +633,10 @@
       app.innerHTML = guardHtml('We still need your contact details', 'Please complete the visitor information form so we can prepare your final summary.', 'visitor-information.html', 'Enter your details', 'user');
     } else {
       Molofy.renderStepper(boat ? 1 : 0);
-      setBackLink(boat ? 'booking.html' : 'index.html#boats', 'Back');
+      setBackLink(boat ? 'booking.html' : 'boats.html', 'Back');
       app.innerHTML = boat
         ? guardHtml('Your booking isn’t complete yet', 'Please choose an available date and the number of guests first.', 'booking.html', 'Back to booking', 'calendar')
-        : guardHtml('No booking in progress', 'Choose a boat to start your booking. It only takes a minute.', 'index.html#boats', 'Explore our boats', 'ship');
+        : guardHtml('No booking in progress', 'Choose a boat to start your booking. It only takes a minute.', 'boats.html', 'Explore our boats', 'ship');
     }
 
     function renderReview() {
@@ -687,7 +690,6 @@
                 <button type="button" class="btn btn-gold btn-block btn-lg" id="confirmBtn">Confirm booking</button>
                 <p class="legal">By booking you accept our <button type="button" class="link-btn" data-dialog="terms">terms and conditions</button> and <button type="button" class="link-btn" data-dialog="privacy">privacy policy</button>.</p>
                 <p class="legal">Fixed-date leisure services have no 14-day withdrawal right (§ 312g(2) No. 9 BGB). By clicking, you expressly agree to the immediate and full provision of the booking and intermediary service, extinguishing any withdrawal right (§ 356(4) BGB).</p>
-                <p class="demo-note">${icon('info')}Demo only: confirming does not take a payment or reserve a real seat.</p>
               </div>
             </div>
           </aside>
@@ -735,7 +737,7 @@
       const leadGuest = `${v.firstName} ${v.lastName}`;
       const boardingTime = p.slot.time.split('–')[0].trim();
       const qr = Molofy.qr([
-        'MOLOFY BOARDING PASS (DEMO)',
+        'MOLOFY BOARDING PASS',
         `Ref: ${record.reference}`,
         `Boat: ${cBoat.name}`,
         `Date: ${b.date} ${boardingTime}`,
@@ -756,7 +758,6 @@
             <strong id="refCode">${record.reference}</strong>
             <button type="button" class="btn btn-light btn-sm" id="copyRef">${icon('copy')} Copy</button>
           </div>
-          <p class="demo-note">${icon('info')}This is a demo confirmation: no real reservation was made, no payment was taken and no email was sent.</p>
         </section>
 
         <section class="card boarding-pass" aria-labelledby="passTitle">
@@ -772,8 +773,7 @@
               <div><dt>Guests</dt><dd>${p.guests}</dd></div>
               <div><dt>Lead guest</dt><dd>${escape(leadGuest)}</dd></div>
             </dl>
-            <a class="btn btn-navy btn-sm" href="${Molofy.qrPng(qr, 12)}" download="molofy-boarding-${record.reference}.png">${icon('download')} Download QR code</a>
-            <p class="boarding-pass__note">Demo pass: not valid for real boarding.</p>
+            <a class="btn btn-gold btn-sm" href="${Molofy.qrPng(qr, 12)}" download="molofy-boarding-${record.reference}.png">${icon('download')} Download QR code</a>
           </div>
         </section>
 
@@ -822,7 +822,7 @@
         <div class="confirm-actions">
           <a class="btn btn-gold btn-lg" href="index.html">${icon('arrow-left')} Back to home</a>
           <button type="button" class="btn btn-outline btn-lg" data-print>${icon('printer')} Print summary</button>
-          <a class="btn btn-ghost btn-lg" href="index.html#boats">Book another experience</a>
+          <a class="btn btn-ghost btn-lg" href="boats.html">Book another experience</a>
         </div>`;
 
       $('[data-print]', app).addEventListener('click', () => window.print());

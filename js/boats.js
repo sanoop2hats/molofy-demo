@@ -1,6 +1,6 @@
 /* =========================================================
    MOLOFY – Boat data, boat cards, home page and boat details page
-   Sample data for a frontend-only demo. The day excursion
+   Sample data for the frontend. The day excursion
    (MLF-BOAT-0008) follows the project brief; the other boats
    are realistic placeholders for the same archipelago.
    ========================================================= */
@@ -220,76 +220,15 @@
      HOME PAGE
      ========================================================= */
   Molofy.pages.home = function () {
-    const grid = Molofy.$('#boatGrid');
-    const empty = Molofy.$('#boatEmpty');
-    const summary = Molofy.$('#searchSummary');
     const form = Molofy.$('#heroSearch');
-
-    const state = Object.assign({ location: '', date: '', guests: 2, type: '' }, Molofy.store.get('search') || {});
-
-    /* Populate hero selects from data */
-    Molofy.$('#searchLocation').insertAdjacentHTML('beforeend',
-      Molofy.locations.map((l) => `<option value="${l.key}">${l.label}</option>`).join(''));
-    Molofy.$('#searchType').insertAdjacentHTML('beforeend',
-      Molofy.boatTypes.map((t) => `<option value="${t.key}">${t.label}</option>`).join(''));
-
-    const dateInput = Molofy.$('#searchDate');
+    const error = Molofy.$('.search-error', form);
+    const dateInput = form.date;
     dateInput.min = Molofy.date.toISO(Molofy.date.addDays(Molofy.date.today(), 1));
     dateInput.max = Molofy.date.toISO(Molofy.date.addMonths(Molofy.date.today(), 12));
-    if (state.date && state.date < dateInput.min) state.date = '';
 
-    form.location.value = state.location;
-    form.date.value = state.date;
-    form.guests.value = state.guests;
-    form.type.value = state.type;
-    state.location = form.location.value;
-    state.type = form.type.value;
+    Molofy.$('#boatGrid').innerHTML = Molofy.boats.map((b) => Molofy.renderBoatCard(b)).join('');
+    Molofy.observeReveal(Molofy.$('#boatGrid'));
 
-    let searchActive = Boolean(state.location || state.date || state.type);
-
-    const matches = (boat) => {
-      if (state.type && boat.type !== state.type) return false;
-      if (!searchActive) return true;
-      if (state.location && boat.location !== state.location) return false;
-      if (state.guests && boat.capacity < state.guests) return false;
-      if (state.date) {
-        const a = Molofy.getAvailability(boat, state.date);
-        if (a.free < (state.guests || 1)) return false;
-      }
-      return true;
-    };
-
-    const render = () => {
-      const list = Molofy.boats.filter(matches);
-      grid.innerHTML = list.map((b) => Molofy.renderBoatCard(b, { date: searchActive ? state.date : '' })).join('');
-      empty.hidden = list.length > 0;
-
-      if (searchActive) {
-        const parts = [`${fmt.plural(state.guests, 'guest', 'guests')}`];
-        if (state.date) parts.push(fmt.date(state.date));
-        if (state.location) parts.push(`from ${Molofy.locationLabel(state.location)}`);
-        if (state.type) parts.push(Molofy.typeLabel(state.type));
-        summary.innerHTML = `
-          <p>${icon('search')}<span><strong>${list.length} of ${Molofy.boats.length}</strong> experiences match: ${escape(parts.join(' · '))}</span></p>
-          <button type="button" class="link-btn" data-clear-search>Clear search</button>`;
-        summary.hidden = false;
-      } else {
-        summary.hidden = true;
-      }
-      Molofy.observeReveal(grid);
-    };
-
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('[data-clear-search]')) return;
-      Object.assign(state, { location: '', date: '', type: '', guests: 2 });
-      form.reset();
-      form.guests.value = 2;
-      searchActive = false;
-      Molofy.store.set('search', state);
-      render();
-    });
-
-    const error = Molofy.$('.search-error', form);
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const guests = parseInt(form.guests.value, 10);
@@ -303,15 +242,46 @@
       form.date.toggleAttribute('aria-invalid', message.includes('date'));
       if (message) return;
 
-      Object.assign(state, { location: form.location.value, date, guests, type: form.type.value });
-      searchActive = true;
-      Molofy.store.set('search', state);
-      render();
-      document.getElementById('boats').scrollIntoView({ behavior: 'smooth' });
+      window.location.href = `boats.html?${new URLSearchParams(date ? { date, guests } : { guests })}`;
     });
 
-    render();
     if (Molofy.initContactForm) Molofy.initContactForm();
+  };
+
+  /* =========================================================
+     BOATS LISTING PAGE (boats.html?date=YYYY-MM-DD&guests=N)
+     ========================================================= */
+  Molofy.pages.boats = function () {
+    const grid = Molofy.$('#boatGrid');
+    const empty = Molofy.$('#boatEmpty');
+    const summary = Molofy.$('#searchSummary');
+
+    const minDate = Molofy.date.toISO(Molofy.date.addDays(Molofy.date.today(), 1));
+    const maxDate = Molofy.date.toISO(Molofy.date.addMonths(Molofy.date.today(), 12));
+    const dateParam = Molofy.param('date') || '';
+    const date = dateParam >= minDate && dateParam <= maxDate ? dateParam : '';
+    const guestsParam = parseInt(Molofy.param('guests'), 10);
+    const guests = guestsParam >= 1 && guestsParam <= 12 ? guestsParam : 0;
+
+    Molofy.store.set('search', { date, guests });
+
+    const list = Molofy.boats.filter((boat) => {
+      if (guests && boat.capacity < guests) return false;
+      return !date || Molofy.getAvailability(boat, date).free >= (guests || 1);
+    });
+    grid.innerHTML = list.map((b) => Molofy.renderBoatCard(b, { date })).join('');
+    empty.hidden = list.length > 0;
+    Molofy.observeReveal(grid);
+
+    if (date || guests) {
+      const parts = [];
+      if (guests) parts.push(fmt.plural(guests, 'guest', 'guests'));
+      if (date) parts.push(fmt.date(date));
+      summary.innerHTML = `
+        <p>${icon('search')}<span><strong>${list.length} of ${Molofy.boats.length}</strong> experiences match: ${escape(parts.join(' · '))}</span></p>
+        <a class="link-btn" href="boats.html">Clear search</a>`;
+      summary.hidden = false;
+    }
   };
 
   /* =========================================================
@@ -330,7 +300,7 @@
             ${icon('compass', 'state-card__icon')}
             <h1>We couldn’t find that boat</h1>
             <p>The link may be outdated. Take a look at all our experiences instead.</p>
-            <a class="btn btn-gold" href="index.html#boats">See all boats ${icon('arrow-right')}</a>
+            <a class="btn btn-gold" href="boats.html">See all boats ${icon('arrow-right')}</a>
           </div>
         </div>`;
       Molofy.$('#relatedSection').hidden = true;

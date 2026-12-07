@@ -158,27 +158,6 @@
   font-size: 13px;
 }
 
-.hero__badges {
-  display: grid;
-  gap: 12px;
-  list-style: none;
-  animation: rise 1s .45s var(--ease) both;
-}
-.hero__badges li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 18px;
-  border: 1px solid rgba(255, 255, 255, .2);
-  border-radius: var(--radius-pill);
-  background: rgba(8, 27, 49, .45);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  font-size: 13.5px;
-  font-weight: 500;
-}
-.hero__badges .icon { color: var(--gold); }
-
 .hero__scroll {
   position: absolute;
   left: 50%;
@@ -323,23 +302,6 @@
 
 /* ---------- Boats ---------- */
 .boats { background: linear-gradient(180deg, var(--cream) 0%, var(--cream-200) 100%); }
-
-.search-summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-  margin-bottom: 28px;
-  padding: 14px 20px;
-  border: 1px solid var(--gold-300);
-  border-radius: var(--radius);
-  background: var(--gold-100);
-  font-size: 14px;
-}
-.search-summary[hidden] { display: none; }
-.search-summary p { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--ink); }
-.search-summary .icon { color: var(--gold-600); }
 
 /* ---------- Gallery ---------- */
 .gallery-grid {

@@ -186,7 +186,7 @@
           Array.from(form.querySelectorAll('.field')).forEach((f) => f.classList.remove('is-valid'));
           btn.disabled = false;
           btn.innerHTML = `Send message ${icon('arrow-right')}`;
-          success.innerHTML = `${icon('check-circle')}<span>Thank you, ${Molofy.escape(data.contactName.split(' ')[0])}! This is a demo, so your message was not sent — in the live site our team would reply within 24 hours.</span>`;
+          success.innerHTML = `${icon('check-circle')}<span>Thank you, ${Molofy.escape(data.contactName.split(' ')[0])}! We have received your message and will reply within 24 hours.</span>`;
           success.hidden = false;
         }, 700);
       }
