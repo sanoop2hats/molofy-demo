@@ -325,6 +325,7 @@ small { font-size: .82em; }
 }
 
 .notice-bar {
+  display: none;
   max-height: 60px;
   overflow: hidden;
   background: var(--navy-950);
