@@ -417,7 +417,7 @@
             </div>
             <a class="btn btn-gold btn-block btn-lg" id="bookBtn" href="${bookUrl}">Dieses Boot buchen ${icon('arrow-right')}</a>
             <ul class="trust-list">
-              <li>${icon('badge-check')}Geprüfter Anbieter</li>
+              <li>${icon('badge-check')}Handverlesenes Erlebnis</li>
               <li>${icon('wallet')}10 % Anzahlung · Rest an Bord</li>
               <li>${icon('globe')}Crew spricht ${boat.languages.join(', ')}</li>
               <li>${icon('cloud-sun')}Wird das Erlebnis vom Anbieter wegen schlechten Wetters abgesagt, unterstützt MOLOFY Sie bei der Erstattung oder Umbuchung.</li>
