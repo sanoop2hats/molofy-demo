@@ -462,7 +462,7 @@
   position: relative;
   background:
     linear-gradient(90deg, rgba(8, 27, 49, .95) 0%, rgba(8, 27, 49, .85) 50%, rgba(8, 27, 49, .55) 100%),
-    url("../assets/images/gallery-anchorage.jpg") center / cover no-repeat;
+    url("../assets/images/gallery-molofy-16.jpg") center / cover no-repeat;
   color: rgba(255, 255, 255, .75);
 }
 .contact__grid {

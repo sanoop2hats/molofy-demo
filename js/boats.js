@@ -60,8 +60,12 @@
         'Schwimmwesten für alle Altersgruppen sind an Bord. Nichtschwimmer sind willkommen, sollten bei Badestopps aber an Deck bleiben.',
         'Bitte teilen Sie uns Allergien, eingeschränkte Mobilität oder eine Schwangerschaft in Ihren besonderen Wünschen mit.'
       ],
-      image: IMG + 'boat-day-excursion.jpg',
-      gallery: ['boat-day-excursion.jpg', 'gallery-cove.jpg', 'gallery-aerial-coast.jpg', 'gallery-shallows.jpg', 'gallery-on-deck.jpg', 'hero.jpg', 'gallery-cliff.jpg', 'gallery-anchorage.jpg', 'gallery-islet.jpg', 'gallery-sunset.jpg'],
+      image: IMG + 'gallery-molofy-01.jpg',
+      gallery: [
+        'gallery-molofy-01.jpg', 'gallery-molofy-02.jpg', 'gallery-molofy-03.jpg', 'gallery-molofy-04.jpg',
+        'gallery-molofy-05.jpg', 'gallery-molofy-06.jpg', 'gallery-molofy-07.jpg', 'gallery-molofy-08.jpg',
+        'gallery-molofy-09.jpg', 'gallery-molofy-10.jpg'
+      ],
       short: 'Entdecken Sie die wunderschönen Inseln, das kristallklare Wasser und die Strände des Archipels von La Maddalena.',
       intro: 'Entdecken Sie die wunderschönen Inseln, das kristallklare Wasser und die Strände des Archipels von La Maddalena.',
       description: [
@@ -93,8 +97,11 @@
       priceChild: 95,
       languages: ['EN', 'IT'],
       included: ['Leichtes Mittagessen', 'Schnorchelausrüstung'],
-      image: IMG + 'boat-sailing-yacht.jpg',
-      gallery: ['boat-sailing-yacht.jpg', 'gallery-anchored.jpg', 'about-detail.jpg', 'gallery-sunset-sail.jpg', 'gallery-islet.jpg'],
+      image: IMG + 'gallery-molofy-16.jpg',
+      gallery: [
+        'gallery-molofy-16.jpg', 'gallery-molofy-11.jpg', 'gallery-molofy-12.jpg',
+        'gallery-molofy-13.jpg', 'gallery-molofy-14.jpg', 'gallery-molofy-15.jpg'
+      ],
       short: 'Ein ruhiger Tag unter Segeln auf einer klassischen Segelyacht, mit Badestopps in den ruhigsten Buchten.',
       intro: 'Spüren Sie, wie sich das Boot in den Wind legt, wenn Ihr Skipper Kurs auf die äußeren Inseln nimmt – kein Motorenlärm, nur Wind, Wasser und gelegentliches Plätschern.',
       description: [
@@ -128,8 +135,11 @@
       priceChild: 160,
       languages: ['EN', 'IT', 'FR'],
       included: ['Mittagessen', 'Getränke', 'Handtücher'],
-      image: IMG + 'boat-motor-yacht.jpg',
-      gallery: ['boat-motor-yacht.jpg', 'gallery-helm.jpg', 'gallery-deck-view.jpg', 'gallery-marina-yachts.jpg', 'gallery-mooring.jpg'],
+      image: IMG + 'gallery-molofy-08.jpg',
+      gallery: [
+        'gallery-molofy-08.jpg', 'gallery-molofy-17.jpg', 'gallery-molofy-18.jpg',
+        'gallery-molofy-19.jpg', 'gallery-molofy-04.jpg', 'gallery-molofy-06.jpg'
+      ],
       short: 'Großzügige Decks, eine eigene Crew und eine auf Ihre Gruppe zugeschnittene Route – die Premium-Art, die Gegend zu erkunden.',
       intro: 'Feiern, entspannen oder einfach den Luxus von viel Platz genießen: auf einer modernen Motoryacht, auf der eine professionelle Crew sich um jedes Detail kümmert.',
       description: [
