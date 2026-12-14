@@ -304,11 +304,19 @@
 .boats { background: linear-gradient(180deg, var(--cream) 0%, var(--cream-200) 100%); }
 
 /* ---------- Gallery ---------- */
+.gallery-stage { position: relative; }
+.gallery-item.is-extra { display: none; }
+.gallery-all {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2;
+  box-shadow: var(--shadow);
+}
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: 230px;
-  grid-auto-flow: dense;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 240px;
   gap: 16px;
 }
 .gallery-item {
@@ -318,8 +326,6 @@
   border-radius: var(--radius);
   background: var(--sand);
 }
-.gallery-item.g-wide { grid-column: span 2; }
-.gallery-item.g-tall { grid-row: span 2; }
 .gallery-item img {
   width: 100%;
   height: 100%;

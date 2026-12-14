@@ -129,15 +129,58 @@ small { font-size: .82em; }
 .muted { color: var(--muted); }
 
 .icon {
+  display: inline-block;
   width: 1.15em;
   height: 1.15em;
   flex-shrink: 0;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
   vertical-align: -.18em;
+  object-fit: contain;
+}
+img.icon {
+  width: 1.15em;
+  height: 1.15em;
+  max-width: 1.15em;
+  padding: 0;
+  border: 0;
+  aspect-ratio: 1 / 1;
+}
+
+/* White icons on dark surfaces */
+.site-header .icon,
+.site-footer .icon,
+.contact .icon,
+.why .icon,
+.btn-navy .icon,
+.lightbox-btn .icon,
+.nav-open .main-nav .icon {
+  filter: brightness(0) invert(1);
+}
+
+/* Gold accents */
+.lang-toggle .icon,
+.lang-option .icon,
+.footer-contact .icon,
+.trust-strip__icon .icon,
+.boat-card__meta .icon,
+.why-card__icon .icon,
+.contact__list .icon,
+.search-summary .icon,
+.toast .icon {
+  /* Approximate brand gold #d4a63c from navy icon */
+  filter: brightness(0) saturate(100%) invert(72%) sepia(41%) saturate(618%) hue-rotate(358deg) brightness(93%) contrast(88%);
+}
+
+/* Keep navy on gold buttons and light cards */
+.btn-gold .icon,
+.summary-card .icon,
+.book-card .icon,
+.step-card .icon,
+.field-error .icon,
+.form-alert .icon,
+.form-success .icon,
+.checkbox__box .icon,
+.info-dialog__close .icon {
+  filter: none;
 }
 
 .noscript {
@@ -429,7 +472,7 @@ small { font-size: .82em; }
 .lang-option:hover { background: var(--cream); }
 .lang-option[aria-current="true"] { font-weight: 600; }
 .lang-option small { font-size: 11px; font-weight: 600; letter-spacing: .08em; color: var(--muted); }
-.lang-option .icon { width: 16px; height: 16px; color: var(--gold-600); stroke-width: 2.6; }
+.lang-option .icon { width: 16px; height: 16px; color: var(--gold-600); }
 
 .nav-list {
   display: flex;
@@ -811,7 +854,7 @@ select.input {
   color: var(--white);
   transition: background-color .2s, border-color .2s;
 }
-.checkbox__box .icon { width: 14px; height: 14px; stroke-width: 3; transform: scale(0); transition: transform .2s var(--ease); }
+.checkbox__box .icon { width: 14px; height: 14px; transform: scale(0); transition: transform .2s var(--ease); }
 .checkbox input:checked + .checkbox__box { background: var(--navy); border-color: var(--navy); }
 .checkbox input:checked + .checkbox__box .icon { transform: scale(1); }
 .checkbox input:focus-visible + .checkbox__box { outline: 2px solid var(--gold); outline-offset: 2px; }

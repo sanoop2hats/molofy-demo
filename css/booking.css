@@ -203,7 +203,7 @@
 /* ---------- Summary card ---------- */
 .summary-card { overflow: hidden; border-radius: var(--radius-lg); box-shadow: var(--shadow); }
 .summary-card__media { position: relative; aspect-ratio: 16 / 8.5; overflow: hidden; }
-.summary-card__media img { width: 100%; height: 100%; object-fit: cover; }
+.summary-card__media > img { width: 100%; height: 100%; object-fit: cover; }
 .summary-card__media .chip { position: absolute; left: 14px; top: 14px; }
 .summary-card__body { padding: 24px 26px 26px; }
 .summary-card__title { font-size: 1.2rem; line-height: 1.3; margin-bottom: 18px; }
@@ -282,14 +282,14 @@
   border-radius: var(--radius);
   background: var(--cream);
 }
-.review-boat img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+.review-boat > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
 .review-boat h3 { margin: 10px 0 4px; font-size: 1.3rem; }
 .review-boat p { margin-bottom: 10px; color: var(--muted); font-size: 14px; }
 .review-boat__meta { display: grid; gap: 4px; list-style: none; font-size: 13.5px; }
 .review-boat__meta li { display: flex; align-items: center; gap: 8px; }
 .review-boat__meta .icon { color: var(--gold-600); }
 .confirm-grid .review-boat { grid-template-columns: 1fr; margin-top: 0; padding: 0; border: 0; background: none; }
-.confirm-grid .review-boat img { aspect-ratio: 16 / 9; }
+.confirm-grid .review-boat > img { aspect-ratio: 16 / 9; }
 
 .info-list { margin: 0; }
 .info-row {

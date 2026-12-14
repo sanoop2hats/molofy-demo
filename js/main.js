@@ -9,7 +9,7 @@
   Molofy.pages = Molofy.pages || {};
 
   Molofy.icon = function (name, cls) {
-    return `<svg class="icon${cls ? ' ' + cls : ''}" aria-hidden="true" focusable="false"><use href="#i-${name}"></use></svg>`;
+    return `<img class="icon${cls ? ' ' + cls : ''}" src="assets/icons/${name}.svg" alt="" width="24" height="24" aria-hidden="true">`;
   };
 
   /* ---------- Small DOM + string helpers ---------- */
@@ -224,9 +224,10 @@
     const show = (i) => {
       index = (i + group.length) % group.length;
       const item = group[index];
-      const img = Molofy.$('img', box);
+      const img = Molofy.$('.lightbox-figure img', box);
       img.src = item.getAttribute('href');
-      img.alt = Molofy.$('img', item) ? Molofy.$('img', item).alt : '';
+      const thumb = Molofy.$('img:not(.icon)', item) || Molofy.$('img', item);
+      img.alt = thumb ? thumb.alt : '';
       Molofy.$('.lightbox-caption', box).textContent = item.dataset.caption || img.alt;
       Molofy.$('.lightbox-count', box).textContent = `${index + 1} / ${group.length}`;
       box.classList.toggle('is-single', group.length < 2);
@@ -269,6 +270,13 @@
       const first = Molofy.$$(`[data-lightbox="${name}"]`)[i];
       if (first) open(first);
     };
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-open-gallery]');
+      if (!btn) return;
+      e.preventDefault();
+      Molofy.openLightbox(btn.getAttribute('data-open-gallery') || 'home', 0);
+    });
   }
 
   /* ---------- Toast ---------- */
@@ -296,7 +304,7 @@
     terms: {
       title: 'Allgemeine Geschäftsbedingungen',
       body: `<p>Der Buchungsablauf ist eine Simulation: Es wird kein Vertrag geschlossen, keine Zahlung eingezogen und kein Platz beim Anbieter reserviert.</p>
-        <p>Im Live-Betrieb unterliegen Buchungen für Freizeitangebote mit festem Termin nicht dem 14-tägigen Widerrufsrecht (§ 312g Abs. 2 Nr. 9 BGB). Eine Anzahlung von 10 % wird online bezahlt; der Restbetrag wird vor Ort bar oder mit Karte bezahlt.</p>
+        <p>Im Live-Betrieb unterliegen Buchungen für Freizeitangebote mit festem Termin nicht dem 14-tägigen Widerrufsrecht (§ 312g Abs. 2 Nr. 9 BGB). Eine Anzahlung von 20 % wird online bezahlt; der Restbetrag wird vor Ort bar oder mit Karte bezahlt.</p>
         <p>Kostenlose Stornierung: Stornieren Sie mindestens 24 Stunden vor der Abfahrt, um Ihre Online-Anzahlung vollständig erstattet zu bekommen.</p>
         <p>Späte Stornierung oder Nichterscheinen: Die Online-Anzahlung wird nicht erstattet.</p>
         <p>Wetterbedingte Stornierung: Wird das Erlebnis wegen schlechten Wetters vom Anbieter abgesagt, unterstützt MOLOFY Sie bei der passenden Erstattung oder Umbuchung.</p>

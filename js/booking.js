@@ -10,7 +10,7 @@
   const { icon, escape, fmt, store, $, $$ } = Molofy;
   const D = Molofy.date;
 
-  const DEPOSIT_RATE = 0.1;
+  const DEPOSIT_RATE = 0.2;
   const BOOKING_WINDOW_MONTHS = 12;
   const FEW_PLACES_THRESHOLD = 3;
 
@@ -245,7 +245,7 @@
     return `
       <dl class="sum-totals">
         <div class="sum-row sum-row--total"><dt>Gesamtpreis</dt><dd>${fmt.money(price.total)}</dd></div>
-        <div class="sum-row"><dt>Anzahlung online (10 %)</dt><dd>${fmt.money(price.deposit)}</dd></div>
+        <div class="sum-row"><dt>Anzahlung online (20 %)</dt><dd>${fmt.money(price.deposit)}</dd></div>
         <div class="sum-row"><dt>Vor Ort zu zahlen (bar oder Karte)</dt><dd>${fmt.money(price.onBoard)}</dd></div>
       </dl>
       <div class="sum-today"><span>Heute zu zahlen</span><strong>${fmt.money(price.deposit)}</strong></div>`;

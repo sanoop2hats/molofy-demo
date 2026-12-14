@@ -307,7 +307,7 @@
     root.innerHTML = `
       <section class="container detail-gallery" aria-label="Fotogalerie">
         <div class="dg-grid">${galleryHtml}</div>
-        <button type="button" class="btn btn-light btn-sm dg-all" data-open-gallery>${icon('grid')} Alle ${boat.gallery.length} Fotos ansehen</button>
+        <button type="button" class="btn btn-light btn-sm dg-all" data-open-gallery="boat">${icon('grid')} Alle ${boat.gallery.length} Fotos ansehen</button>
       </section>
 
       <div class="container detail-layout">
@@ -387,7 +387,7 @@
                 </tbody>
               </table>
             </div>
-            <p class="note">${icon('info')}Zahlen Sie online eine Anzahlung von 10 %, um Ihre Buchung zu sichern, und begleichen Sie den Restbetrag vor dem Einsteigen direkt beim Anbieter. Die Preise sind saisonabhängig und können sich von Monat zu Monat ändern – der Endpreis wird bei der Buchung angezeigt, ohne zusätzliche Kosten.</p>
+            <p class="note">${icon('info')}Zahlen Sie online eine Anzahlung von 20 %, um Ihre Buchung zu sichern, und begleichen Sie den Restbetrag vor dem Einsteigen direkt beim Anbieter. Die Preise sind saisonabhängig und können sich von Monat zu Monat ändern – der Endpreis wird bei der Buchung angezeigt, ohne zusätzliche Kosten.</p>
           </section>
 
           <section class="detail-section reveal">
@@ -418,7 +418,7 @@
             <a class="btn btn-gold btn-block btn-lg" id="bookBtn" href="${bookUrl}">Dieses Boot buchen ${icon('arrow-right')}</a>
             <ul class="trust-list">
               <li>${icon('badge-check')}Handverlesenes Erlebnis</li>
-              <li>${icon('wallet')}10 % Anzahlung · Rest an Bord</li>
+              <li>${icon('wallet')}20 % Anzahlung · Rest an Bord</li>
               <li>${icon('globe')}Crew spricht ${boat.languages.join(', ')}</li>
               <li>${icon('cloud-sun')}Wird das Erlebnis vom Anbieter wegen schlechten Wetters abgesagt, unterstützt MOLOFY Sie bei der Erstattung oder Umbuchung.</li>
             </ul>
@@ -435,7 +435,6 @@
       toggle.innerHTML = `${open ? 'Weniger anzeigen' : 'Mehr lesen'} ${icon('chevron-down')}`;
     });
 
-    Molofy.$('[data-open-gallery]').addEventListener('click', () => Molofy.openLightbox('boat', 0));
 
     /* Mini availability calendar */
     const selectedText = Molofy.$('#selectedDateText');

@@ -179,7 +179,7 @@
   .dg-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 230px 120px; }
   .dg-main { grid-column: 1 / -1; grid-row: auto; }
   .dg-item:nth-child(n + 4) { display: none; }
-  .dg-all { right: 12px; bottom: 12px; }
+  .dg-all, .gallery-all { right: 12px; bottom: 12px; }
   .specs { grid-template-columns: 1fr; }
   .spec:nth-child(odd) { border-right: 0; }
   .amenities { grid-template-columns: 1fr; }
